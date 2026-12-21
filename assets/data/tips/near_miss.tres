@@ -5,5 +5,5 @@
 [resource]
 script = ExtResource("x0")
 name_key = "TIP_NEAR_MISS"
-value = 15
+value = 10
 boost = 0.1

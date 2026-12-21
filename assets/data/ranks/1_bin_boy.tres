@@ -6,5 +6,5 @@
 script = ExtResource("x0")
 name_key = "RANK_BIN_BOY"
 line_key = "RANK_BIN_BOY_LINE"
-money = 700
+money = 500
 color = Color(0.7255, 0.5412, 0.3529, 1)

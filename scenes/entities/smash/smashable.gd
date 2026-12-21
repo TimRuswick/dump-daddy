@@ -27,7 +27,8 @@ var _home: Transform3D
 func _ready() -> void:
 	_home = transform
 	freeze = true
-	freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
+	# Static costs the physics engine nothing. Only cars that drive need the moving kind.
+	freeze_mode = RigidBody3D.FREEZE_MODE_STATIC
 	collision_layer = LAYER_PROPS
 	collision_mask = 0
 	add_to_group(&"smashables")

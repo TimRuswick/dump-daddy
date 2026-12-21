@@ -11,8 +11,13 @@ var _graph := AStar3D.new()
 var _path: PackedVector3Array = []
 var _at: int = 0
 var _goal: Vector3 = Vector3.INF
+var _roads: Array[RoadLine] = []
+var _think: float = 0.0
+var _state: JobRunner.State = JobRunner.State.OFF
+var _pieces: int = 0
 var _stuck: float = 0.0
 var _back: float = 0.0
+var _tries: int = 0
 var rescues: int = 0
 
 
@@ -22,6 +27,7 @@ func setup(g: Game) -> void:
 	var id: int = 0
 	for node: Node in game.town.find_children("*", "RoadLine"):
 		var road: RoadLine = node as RoadLine
+		_roads.append(road)
 		var length: float = road.curve.get_baked_length()
 		var count: int = ceili(length / 8.0)
 		for i: int in count + 1:
@@ -74,10 +80,27 @@ func _pick_goal() -> Vector3:
 				if far < nearest:
 					nearest = far
 					best = p.global_position
-			return best
+			return _beside(best)
 		JobRunner.State.HAULING:
 			return Vector3.ZERO
 	return here
+
+
+## The lane next to a pickup: close enough to grab it, without driving over the sidewalk.
+func _beside(place: Vector3) -> Vector3:
+	var road: Vector3 = _graph.get_point_position(_graph.get_closest_point(place))
+	for line: RoadLine in _roads:
+		var near: Vector3 = line.to_global(line.curve.get_closest_point(line.to_local(place)))
+		if near.distance_to(place) < road.distance_to(place):
+			road = near
+	return road.move_toward(place, 4.0)
+
+
+## Forget where it was going, for a new shift.
+func reset() -> void:
+	_goal = Vector3.INF
+	_stuck = 0.0
+	_back = 0.0
 
 
 ## The job to take. Null takes the first one offered.
@@ -89,7 +112,14 @@ func _physics_process(delta: float) -> void:
 		return
 	var truck: Truck = game.truck
 	var here: Vector3 = truck.global_position
-	var goal: Vector3 = _pick_goal()
+	# Picking a goal is slow, so only when something changed, or a few times a second.
+	_think -= delta
+	var goal: Vector3 = _goal
+	if _think <= 0.0 or game.jobs.state != _state or game.jobs.pieces != _pieces:
+		_think = 0.4
+		_state = game.jobs.state
+		_pieces = game.jobs.pieces
+		goal = _pick_goal()
 	if goal.distance_to(_goal) > 1.0:
 		_goal = goal
 		_path = _graph.get_point_path(_graph.get_closest_point(here - truck.global_basis.z * 6.0), _graph.get_closest_point(goal))
@@ -114,11 +144,19 @@ func _physics_process(delta: float) -> void:
 		truck.brake = 1.0
 	truck.want_boost = use_boost and absf(off) < 0.12 and to.length() > look * 0.8 and truck.tank > 0.3 and truck.speed() > 15.0
 	# Against a house: back off for a moment.
-	_stuck = _stuck + delta if truck.speed() < 2.0 else 0.0
+	if truck.speed() > 14.0:
+		_tries = 0
+	_stuck = _stuck + delta if truck.speed() < 4.0 else 0.0
 	if _stuck > 0.6:
 		_back = 0.9
 		_stuck = 0.0
 		rescues += 1
+		_tries += 1
+		if _tries >= 3:  # What a player would do: press R.
+			_tries = 0
+			_back = 0.0
+			truck.place(game.town.nearest_road(here))
+			_goal = Vector3.INF
 	if _back > 0.0:
 		_back -= delta
 		truck.throttle = 0.0

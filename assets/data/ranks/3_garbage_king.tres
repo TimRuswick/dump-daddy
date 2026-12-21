@@ -6,5 +6,5 @@
 script = ExtResource("x0")
 name_key = "RANK_GARBAGE_KING"
 line_key = "RANK_GARBAGE_KING_LINE"
-money = 4500
+money = 3500
 color = Color(0.9529, 0.8235, 0.4, 1)

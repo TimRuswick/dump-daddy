@@ -4,9 +4,9 @@ extends Resource
 
 @export_group("Clock")
 ## Seconds on the clock at the start.
-@export_range(10.0, 300.0, 1.0, "suffix:s") var start_seconds: float = 70.0
+@export_range(10.0, 300.0, 1.0, "suffix:s") var start_seconds: float = 60.0
 ## Seconds added by every grab.
-@export_range(0.0, 10.0, 0.1, "suffix:s") var grab_seconds: float = 1.5
+@export_range(0.0, 10.0, 0.1, "suffix:s") var grab_seconds: float = 1.0
 ## Each delivery gives this much less time than the one before, so shifts end.
 @export_range(0.0, 10.0, 0.1, "suffix:s") var bonus_fade: float = 1.5
 ## A delivery never gives less than this.
@@ -25,9 +25,9 @@ extends Resource
 ## Seconds without a new stunt before the chain pays out.
 @export_range(0.5, 10.0, 0.1, "suffix:s") var chain_seconds: float = 2.6
 ## Each step adds this much to the multiplier.
-@export_range(0.0, 1.0, 0.01) var chain_step: float = 0.1
+@export_range(0.0, 1.0, 0.01) var chain_step: float = 0.05
 ## Highest multiplier.
-@export_range(1.0, 20.0, 0.5) var chain_most: float = 5.0
+@export_range(1.0, 20.0, 0.5) var chain_most: float = 3.0
 
 @export_group("Boost")
 ## Boost for each grab and for taking a job, 0 to 1.

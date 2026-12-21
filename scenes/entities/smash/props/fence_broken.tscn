@@ -13,7 +13,7 @@ collision_mask = 0
 mass = 20.0
 center_of_mass_mode = 1
 center_of_mass = Vector3(0.0003, 0.6917, 0.04)
-freeze_mode = 1
+freeze_mode = 0
 script = ExtResource("r1")
 def = ExtResource("r2")
 

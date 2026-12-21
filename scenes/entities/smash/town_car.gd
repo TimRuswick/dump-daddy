@@ -25,6 +25,7 @@ func _ready() -> void:
 	set_physics_process(loop != null)
 	if loop == null:
 		return
+	freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
 	for tag: String in ["WheelFL", "WheelFR", "WheelRL", "WheelRR"]:
 		var wheel: Node3D = find_child(tag, true, false) as Node3D
 		if wheel != null:

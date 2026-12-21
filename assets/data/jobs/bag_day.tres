@@ -11,5 +11,5 @@ neighborhood = ExtResource("x2")
 quota = 8
 extras = 4
 pay_each = 20
-fresh_seconds = 36
-time_bonus = 22
+fresh_seconds = 32.0
+time_bonus = 17.0

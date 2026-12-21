@@ -5,5 +5,5 @@
 [resource]
 script = ExtResource("x0")
 name_key = "TIP_DRIFT"
-value = 12
+value = 10
 boost = 0.07
