@@ -1,0 +1,212 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/screens/game/game.gd" id="r1"]
+[ext_resource type="Environment" path="res://assets/materials/town_environment.tres" id="r2"]
+[ext_resource type="PackedScene" path="res://scenes/levels/town/town.tscn" id="r3"]
+[ext_resource type="PackedScene" path="res://scenes/entities/truck/truck.tscn" id="r4"]
+[ext_resource type="PackedScene" path="res://scenes/entities/arrow/guide_arrow.tscn" id="r5"]
+[ext_resource type="Script" path="res://scenes/entities/camera/chase_camera.gd" id="r6"]
+[ext_resource type="Resource" path="res://assets/data/run_rules.tres" id="r7"]
+[ext_resource type="Script" path="res://scripts/systems/job_runner.gd" id="r8"]
+[ext_resource type="PackedScene" path="res://scenes/entities/pickup/pickup.tscn" id="r9"]
+[ext_resource type="Script" path="res://scripts/systems/tip_chain.gd" id="r10"]
+[ext_resource type="Resource" path="res://assets/data/tips/near_miss.tres" id="r11"]
+[ext_resource type="Resource" path="res://assets/data/tips/drift.tres" id="r12"]
+[ext_resource type="Resource" path="res://assets/data/tips/jump.tres" id="r13"]
+[ext_resource type="Script" path="res://scripts/systems/stunt_watcher.gd" id="r14"]
+[ext_resource type="Script" path="res://scripts/systems/shift.gd" id="r15"]
+[ext_resource type="Script" path="res://scripts/systems/smash_field.gd" id="r16"]
+[ext_resource type="Script" path="res://scripts/systems/game_feel.gd" id="r17"]
+[ext_resource type="Script" path="res://scripts/components/juice/screen_shake.gd" id="r18"]
+[ext_resource type="Script" path="res://scripts/components/juice/hit_pause.gd" id="r19"]
+[ext_resource type="PackedScene" path="res://scenes/effects/smash_burst.tscn" id="r20"]
+[ext_resource type="PackedScene" path="res://scenes/effects/dump_burst.tscn" id="r21"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/hud.tscn" id="r22"]
+[ext_resource type="PackedScene" path="res://scenes/ui/title/title_screen.tscn" id="r23"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause/pause_screen.tscn" id="r24"]
+[ext_resource type="PackedScene" path="res://scenes/ui/results/results_screen.tscn" id="r25"]
+
+[node name="Game" type="Node3D"]
+script = ExtResource("r1")
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = ExtResource("r2")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.788, 0.4575, -0.412, 0, 0.6691, 0.7431, 0.6157, -0.5856, 0.5273, 0, 60, 0)
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 0.8
+shadow_enabled = true
+shadow_opacity = 0.9
+directional_shadow_mode = 1
+directional_shadow_split_1 = 0.3
+directional_shadow_max_distance = 150.0
+
+[node name="Town" parent="." instance=ExtResource("r3")]
+unique_name_in_owner = true
+
+[node name="Truck" parent="." instance=ExtResource("r4")]
+unique_name_in_owner = true
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 4, 0.08, 0)
+
+[node name="Arrow" parent="." node_paths=PackedStringArray("truck") instance=ExtResource("r5")]
+unique_name_in_owner = true
+truck = NodePath("../Truck")
+
+[node name="ChaseCamera" type="Camera3D" parent="." node_paths=PackedStringArray("truck")]
+unique_name_in_owner = true
+script = ExtResource("r6")
+truck = NodePath("../Truck")
+near = 0.4
+far = 1200.0
+
+[node name="TitlePivot" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="TitleCamera" type="Camera3D" parent="TitlePivot"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.9877, 0.1564, 0, -0.1564, 0.9877, 0, 15, 44)
+current = true
+fov = 62.0
+near = 0.4
+far = 1200.0
+
+[node name="Systems" type="Node" parent="."]
+
+[node name="Jobs" type="Node" parent="Systems" node_paths=PackedStringArray("town", "truck", "arrow")]
+unique_name_in_owner = true
+script = ExtResource("r8")
+town = NodePath("../../Town")
+truck = NodePath("../../Truck")
+arrow = NodePath("../../Arrow")
+rules = ExtResource("r7")
+
+[node name="Pickup" parent="Systems/Jobs" instance=ExtResource("r9")]
+
+[node name="Pickup2" parent="Systems/Jobs" instance=ExtResource("r9")]
+
+[node name="Pickup3" parent="Systems/Jobs" instance=ExtResource("r9")]
+
+[node name="Pickup4" parent="Systems/Jobs" instance=ExtResource("r9")]
+
+[node name="Pickup5" parent="Systems/Jobs" instance=ExtResource("r9")]
+
+[node name="Pickup6" parent="Systems/Jobs" instance=ExtResource("r9")]
+
+[node name="Pickup7" parent="Systems/Jobs" instance=ExtResource("r9")]
+
+[node name="Pickup8" parent="Systems/Jobs" instance=ExtResource("r9")]
+
+[node name="Pickup9" parent="Systems/Jobs" instance=ExtResource("r9")]
+
+[node name="Pickup10" parent="Systems/Jobs" instance=ExtResource("r9")]
+
+[node name="Pickup11" parent="Systems/Jobs" instance=ExtResource("r9")]
+
+[node name="Pickup12" parent="Systems/Jobs" instance=ExtResource("r9")]
+
+[node name="Pickup13" parent="Systems/Jobs" instance=ExtResource("r9")]
+
+[node name="Pickup14" parent="Systems/Jobs" instance=ExtResource("r9")]
+
+[node name="TipChain" type="Node" parent="Systems" node_paths=PackedStringArray("truck")]
+unique_name_in_owner = true
+script = ExtResource("r10")
+truck = NodePath("../../Truck")
+rules = ExtResource("r7")
+
+[node name="Stunts" type="Node" parent="Systems" node_paths=PackedStringArray("truck", "town", "chain")]
+unique_name_in_owner = true
+script = ExtResource("r14")
+truck = NodePath("../../Truck")
+town = NodePath("../../Town")
+chain = NodePath("../TipChain")
+near_miss = ExtResource("r11")
+drift = ExtResource("r12")
+jump = ExtResource("r13")
+
+[node name="Shift" type="Node" parent="Systems" node_paths=PackedStringArray("jobs", "chain")]
+unique_name_in_owner = true
+script = ExtResource("r15")
+jobs = NodePath("../Jobs")
+chain = NodePath("../TipChain")
+rules = ExtResource("r7")
+
+[node name="SmashField" type="Node" parent="Systems" node_paths=PackedStringArray("truck")]
+unique_name_in_owner = true
+script = ExtResource("r16")
+truck = NodePath("../../Truck")
+
+[node name="GameFeel" type="Node" parent="Systems" node_paths=PackedStringArray("truck", "jobs", "chain", "stunts", "shift")]
+unique_name_in_owner = true
+script = ExtResource("r17")
+truck = NodePath("../../Truck")
+jobs = NodePath("../Jobs")
+chain = NodePath("../TipChain")
+stunts = NodePath("../Stunts")
+shift = NodePath("../Shift")
+
+[node name="ScreenShake" type="Node" parent="Systems/GameFeel" node_paths=PackedStringArray("target")]
+unique_name_in_owner = true
+script = ExtResource("r18")
+target = NodePath("../../../ChaseCamera")
+max_offset = 0.9
+decay = 2.2
+
+[node name="HitPause" type="Node" parent="Systems/GameFeel"]
+unique_name_in_owner = true
+script = ExtResource("r19")
+duration = 0.05
+
+[node name="Bursts" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="SmashBurst" parent="Bursts" instance=ExtResource("r20")]
+
+[node name="SmashBurst2" parent="Bursts" instance=ExtResource("r20")]
+
+[node name="SmashBurst3" parent="Bursts" instance=ExtResource("r20")]
+
+[node name="SmashBurst4" parent="Bursts" instance=ExtResource("r20")]
+
+[node name="SmashBurst5" parent="Bursts" instance=ExtResource("r20")]
+
+[node name="SmashBurst6" parent="Bursts" instance=ExtResource("r20")]
+
+[node name="SmashBurst7" parent="Bursts" instance=ExtResource("r20")]
+
+[node name="SmashBurst8" parent="Bursts" instance=ExtResource("r20")]
+
+[node name="SmashBurst9" parent="Bursts" instance=ExtResource("r20")]
+
+[node name="SmashBurst10" parent="Bursts" instance=ExtResource("r20")]
+
+[node name="SmashBurst11" parent="Bursts" instance=ExtResource("r20")]
+
+[node name="SmashBurst12" parent="Bursts" instance=ExtResource("r20")]
+
+[node name="DumpBurst" parent="Truck" instance=ExtResource("r21")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 4.2)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Hud" parent="UI" node_paths=PackedStringArray("shift", "jobs", "chain", "truck") instance=ExtResource("r22")]
+unique_name_in_owner = true
+visible = false
+shift = NodePath("../../Systems/Shift")
+jobs = NodePath("../../Systems/Jobs")
+chain = NodePath("../../Systems/TipChain")
+truck = NodePath("../../Truck")
+
+[node name="Title" parent="UI" instance=ExtResource("r23")]
+unique_name_in_owner = true
+
+[node name="Pause" parent="UI" instance=ExtResource("r24")]
+unique_name_in_owner = true
+visible = false
+
+[node name="Results" parent="UI" instance=ExtResource("r25")]
+unique_name_in_owner = true
+visible = false

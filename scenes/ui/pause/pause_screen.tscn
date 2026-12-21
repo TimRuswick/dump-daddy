@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/pause/pause_screen.gd" id="r1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/menu_button.tscn" id="r2"]
+[ext_resource type="Script" path="res://scripts/components/juice/pop_in.gd" id="r3"]
+
+[node name="Pause" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("r1")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.08, 0.09, 0.09, 0.6)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Box" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Head" type="Label" parent="Center/Box"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_type_variation = &"HeadLabel"
+text = "UI_PAUSED"
+
+[node name="Resume" parent="Center/Box" instance=ExtResource("r2")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "UI_RESUME"
+
+[node name="Restart" parent="Center/Box" instance=ExtResource("r2")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "UI_RESTART"
+
+[node name="ToTitle" parent="Center/Box" instance=ExtResource("r2")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "UI_TO_TITLE"
+
+[node name="PopIn" type="Node" parent="Center/Box"]
+script = ExtResource("r3")
+start_scale = 0.85
+duration = 0.12

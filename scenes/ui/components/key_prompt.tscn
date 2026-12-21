@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/components/key_prompt.gd" id="r1"]
+
+[node name="KeyPrompt" type="PanelContainer"]
+mouse_filter = 2
+theme_type_variation = &"Chip"
+script = ExtResource("r1")
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Cap" type="PanelContainer" parent="Row"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"KeyCap"
+
+[node name="Key" type="Label" parent="Row/Cap"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"KeyLabel"
+text = "KEY_SPACE"
+
+[node name="Action" type="Label" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SmallLabel"
+text = "PROMPT_DRIFT"

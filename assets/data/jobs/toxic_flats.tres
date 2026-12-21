@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="JobDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/job_def.gd" id="x0"]
+[ext_resource type="Resource" path="res://assets/data/trash/toxic.tres" id="x1"]
+[ext_resource type="Resource" path="res://assets/data/neighborhoods/flats.tres" id="x2"]
+
+[resource]
+script = ExtResource("x0")
+trash = ExtResource("x1")
+neighborhood = ExtResource("x2")
+quota = 3
+extras = 1
+pay_each = 190
+fresh_seconds = 28
+time_bonus = 26

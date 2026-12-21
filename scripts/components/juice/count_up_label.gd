@@ -7,6 +7,10 @@ extends JuiceNode
 ## Punch to play when the number changes. Optional.
 @export var punch: Punch
 
+## Text around the number, like "$" in front.
+@export var prefix: String = ""
+@export var suffix: String = ""
+
 var value: int = 0
 
 var _tween: Tween
@@ -28,4 +32,14 @@ func set_value(to: int, instant: bool = false) -> void:
 
 
 func _show(number: int) -> void:
-	(target as Label).text = str(number)
+	(target as Label).text = prefix + format_number(number) + suffix
+
+
+## 12345 becomes 12,345.
+static func format_number(number: int) -> String:
+	var digits: String = str(absi(number))
+	var out: String = ""
+	while digits.length() > 3:
+		out = "," + digits.right(3) + out
+		digits = digits.left(-3)
+	return ("-" if number < 0 else "") + digits + out

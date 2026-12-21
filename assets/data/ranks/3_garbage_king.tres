@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="RankDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/rank_def.gd" id="x0"]
+
+[resource]
+script = ExtResource("x0")
+name_key = "RANK_GARBAGE_KING"
+line_key = "RANK_GARBAGE_KING_LINE"
+money = 4500
+color = Color(0.9529, 0.8235, 0.4, 1)

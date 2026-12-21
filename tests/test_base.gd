@@ -16,6 +16,12 @@ func _ready() -> void:
 	await _run()
 	if not _failed:
 		print("%s PASSED" % name)
+		# Let sounds and nodes go first, or the engine reports them as leaks.
+		get_tree().paused = false
+		Sfx.stop_all()
+		for child: Node in get_children():
+			child.queue_free()
+		await get_tree().create_timer(0.2, true, false, true).timeout
 		get_tree().quit()
 
 

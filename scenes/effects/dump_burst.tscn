@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="mat"]
+vertex_color_use_as_albedo = true
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="bit"]
+material = SubResource("mat")
+size = Vector3(0.8, 0.6, 0.5)
+
+[sub_resource type="Gradient" id="colors"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.3, 0.5, 0.65, 0.8, 0.9)
+colors = PackedColorArray(0.16, 0.17, 0.18, 1, 0.85, 0.86, 0.82, 1, 0.65, 0.82, 0.09, 1, 0.78, 0.22, 0.18, 1, 0.25, 0.55, 0.78, 1, 0.72, 0.52, 0.32, 1)
+
+[sub_resource type="Curve" id="shrink"]
+_data = [Vector2(0, 1), 0.0, -0.1, 0, 0, Vector2(1, 0), -2.5, 0.0, 0, 0]
+point_count = 2
+
+[node name="DumpBurst" type="CPUParticles3D"]
+physics_interpolation_mode = 2
+emitting = false
+amount = 90
+lifetime = 1.5
+one_shot = true
+explosiveness = 0.72
+mesh = SubResource("bit")
+emission_shape = 3
+emission_box_extents = Vector3(1.6, 0.6, 0.6)
+direction = Vector3(0, 0.75, 1)
+spread = 32.0
+gravity = Vector3(0, -20, 0)
+initial_velocity_min = 7.0
+initial_velocity_max = 16.0
+angle_max = 360.0
+angular_velocity_min = -400.0
+angular_velocity_max = 400.0
+scale_amount_min = 0.7
+scale_amount_max = 1.9
+scale_amount_curve = SubResource("shrink")
+color_initial_ramp = SubResource("colors")

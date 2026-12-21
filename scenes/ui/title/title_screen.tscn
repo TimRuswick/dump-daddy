@@ -1,0 +1,99 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/title/title_screen.gd" id="r1"]
+[ext_resource type="Script" path="res://scripts/components/juice/pop_in.gd" id="r2"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/menu_button.tscn" id="r3"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/key_prompt.tscn" id="r4"]
+
+[node name="Title" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("r1")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 44
+
+[node name="Logo" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = -24
+
+[node name="Name" type="Label" parent="Margin/Logo"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_type_variation = &"TitleLabel"
+text = "UI_GAME_TITLE"
+
+[node name="Tagline" type="Label" parent="Margin/Logo"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_type_variation = &"SubLabel"
+text = "UI_TAGLINE"
+
+[node name="PopIn" type="Node" parent="Margin/Logo"]
+script = ExtResource("r2")
+start_scale = 0.7
+duration = 0.3
+
+[node name="Buttons" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_constants/separation = 16
+
+[node name="Play" parent="Margin/Buttons" instance=ExtResource("r3")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Quit" parent="Margin/Buttons" instance=ExtResource("r3")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+text = "UI_QUIT"
+
+[node name="Keys" type="HBoxContainer" parent="Margin/Buttons"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 18
+
+[node name="Drive" parent="Margin/Buttons/Keys" instance=ExtResource("r4")]
+layout_mode = 2
+key_name = "KEY_DRIVE"
+pad_name = "PAD_DRIVE"
+action_key = "PROMPT_DRIVE"
+
+[node name="Drift" parent="Margin/Buttons/Keys" instance=ExtResource("r4")]
+layout_mode = 2
+key_name = "KEY_SPACE"
+pad_name = "PAD_A"
+action_key = "PROMPT_DRIFT"
+
+[node name="Boost" parent="Margin/Buttons/Keys" instance=ExtResource("r4")]
+layout_mode = 2
+key_name = "KEY_SHIFT"
+pad_name = "PAD_X"
+action_key = "PROMPT_BOOST"
+
+[node name="Reset" parent="Margin/Buttons/Keys" instance=ExtResource("r4")]
+layout_mode = 2
+key_name = "KEY_R"
+pad_name = "PAD_Y"
+action_key = "PROMPT_RESET"

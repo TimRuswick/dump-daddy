@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/entities/pickup/pickup.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/map/beacon_ring.glb" id="2"]
+[ext_resource type="PackedScene" path="res://assets/models/map/beacon_pointer.glb" id="3"]
+[ext_resource type="Script" path="res://scripts/components/juice/pop_in.gd" id="4"]
+
+[sub_resource type="StandardMaterial3D" id="solid"]
+resource_local_to_scene = true
+shading_mode = 0
+albedo_color = Color(0.655, 0.82, 0.09, 1)
+
+[sub_resource type="Gradient" id="fade"]
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="fade_texture"]
+gradient = SubResource("fade")
+width = 4
+height = 64
+fill_to = Vector2(0, 1)
+
+[sub_resource type="StandardMaterial3D" id="beam"]
+resource_local_to_scene = true
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.655, 0.82, 0.09, 0.42)
+albedo_texture = SubResource("fade_texture")
+
+[sub_resource type="CylinderMesh" id="tube"]
+top_radius = 1.5
+bottom_radius = 1.5
+height = 30.0
+radial_segments = 10
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[node name="Pickup" type="Node3D"]
+physics_interpolation_mode = 2
+script = ExtResource("1")
+solid_material = SubResource("solid")
+beam_material = SubResource("beam")
+
+[node name="Beacon" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Tint" parent="Beacon" instance=ExtResource("2")]
+unique_name_in_owner = true
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0.08, 0)
+
+[node name="Pointer" parent="Beacon" instance=ExtResource("3")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+
+[node name="Beam" type="MeshInstance3D" parent="Beacon"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15, 0)
+cast_shadow = 0
+material_override = SubResource("beam")
+mesh = SubResource("tube")
+
+[node name="PopIn" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("4")
+play_on_show = false
+duration = 0.25
+start_scale = 0.1

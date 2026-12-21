@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SmashDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/smash_def.gd" id="x0"]
+
+[resource]
+script = ExtResource("x0")
+name_key = "SMASH_STATUE"
+color = Color(0.851, 0.8588, 0.8275, 1)
+sound = &"smash_stone"
+tip = 25
+fine = 150
+speed_loss = 0.07
+shake = 0.4
+hit_pause = 0.8
+bits = 34
+throw_forward = 0.8
+throw_up = 4.0
+throw_up_per_speed = 0.14
+spin = 5.0
+is_heavy = true

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TrashDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/trash_def.gd" id="x0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/trash_junk.png" id="x1"]
+[ext_resource type="PackedScene" path="res://assets/models/trash/junk_fridge.glb" id="x2"]
+[ext_resource type="PackedScene" path="res://assets/models/trash/junk_sofa.glb" id="x3"]
+[ext_resource type="PackedScene" path="res://assets/models/trash/junk_washer.glb" id="x4"]
+
+[resource]
+script = ExtResource("x0")
+name_key = "TRASH_JUNK"
+rule_key = "RULE_JUNK"
+icon = ExtResource("x1")
+color = Color(0.9412, 0.5412, 0.1725, 1)
+models = Array[PackedScene]([ExtResource("x2"), ExtResource("x3"), ExtResource("x4")])
+twist = 1
+full_load_power = 0.6

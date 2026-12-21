@@ -1,2 +1,98 @@
 keys,en
-UI_GAME_TITLE,Dump Daddy
+UI_GAME_TITLE,DUMP DADDY
+UI_TAGLINE,Grab it. Haul it. Dump it.
+UI_PLAY,Start shift
+UI_QUIT,Quit
+UI_RESUME,Resume
+UI_RESTART,Restart shift
+UI_TO_TITLE,Title screen
+UI_AGAIN,Another shift
+UI_PAUSED,PAUSED
+UI_SHIFT_OVER,SHIFT OVER
+UI_BOOST,METHANE
+UI_FUSE,HOT LOAD
+UI_LOAD,LOAD
+UI_STOPS,%d stops
+UI_STOPS_EXTRA,%d stops +%d extra
+UI_COUNT,%d / %d
+UI_COUNT_EXTRA,%d / %d  +%d
+UI_TIME_ADDED,+%d s
+UI_CHAIN,x%s
+UI_NEXT_RANK,$%s to %s
+UI_TOP_RANK,That's as high as it goes.
+KEY_DRIVE,WASD
+KEY_SPACE,Space
+KEY_SHIFT,Shift
+KEY_R,R
+PAD_DRIVE,Stick + RT / LT
+PAD_A,A
+PAD_X,X
+PAD_Y,Y
+PROMPT_DRIVE,Drive
+PROMPT_DRIFT,Drift
+PROMPT_BOOST,Boost
+PROMPT_RESET,Unstick
+TRASH_BAGS,BAG DAY
+TRASH_JUNK,JUNK HAUL
+TRASH_RECYCLING,BLUE BINS
+TRASH_ESTATE,ESTATE CLEAR-OUT
+TRASH_TOXIC,TOXIC BARRELS
+RULE_BAGS,Lots of stops. Quick and easy.
+RULE_JUNK,Heavy: slows you down but hits harder.
+RULE_RECYCLING,Grab fast: each one in a row pays more.
+RULE_ESTATE,Fragile: crashes cost you money.
+RULE_TOXIC,Blows up if you don't dump it in time!
+HOOD_FLATS,THE FLATS
+HOOD_FLATS_RULE,Smashing pays tips
+HOOD_SNOB,SNOB HILL
+HOOD_SNOB_RULE,Smashing costs fines
+RATING_FRESH,FRESH
+RATING_RIPE,RIPE
+RATING_ROTTEN,ROTTEN
+BANNER_PICK,PICK A JOB
+BANNER_PICK_SUB,Drive through an arch
+BANNER_QUOTA,TO THE DUMP!
+BANNER_QUOTA_SUB,Or stay greedy: %d more out there
+BANNER_QUOTA_ALL,That's all of it
+BANNER_DELIVERED,%s!  $%s
+BANNER_DELIVERED_SUB,Load $%s   %s $%s
+BANNER_LINE_BROKEN,   Broken -$%s
+BANNER_LINE_FINES,   Fines -$%s
+BANNER_EXPLODED,KABOOM!
+BANNER_EXPLODED_SUB,The hot load blew. No pay.
+TIP_NEAR_MISS,Near miss
+TIP_DRIFT,Drift
+TIP_JUMP,Big air
+TIP_FINE,Fine: %s
+TIP_BROKEN,Broken goods
+TIP_CHAIN,Chain x%s
+SMASH_MAILBOX,Mailbox
+SMASH_BIN,Bin
+SMASH_FENCE,Fence
+SMASH_JUNK,Yard junk
+SMASH_GNOME,Gnome!
+SMASH_GREEN,Greenery
+SMASH_SIGN,Sign
+SMASH_LAMP,Lamp post
+SMASH_HYDRANT,Hydrant
+SMASH_TREE,Tree
+SMASH_STATUE,Fine art
+SMASH_DUMPSTER,Dumpster
+SMASH_CAR,Beater
+SMASH_LUX,Luxury car
+RANK_LITTERBUG,LITTERBUG
+RANK_LITTERBUG_LINE,You made it worse out there.
+RANK_BIN_BOY,BIN BOY
+RANK_BIN_BOY_LINE,The bags fear you. A little.
+RANK_TRASH_MAN,TRASH MAN
+RANK_TRASH_MAN_LINE,Solid work. Smells like it too.
+RANK_GARBAGE_KING,GARBAGE KING
+RANK_GARBAGE_KING_LINE,The whole town curbs its trash for you.
+RANK_DUMP_DADDY,DUMP DADDY
+RANK_DUMP_DADDY_LINE,Nobody hauls like Daddy.
+STAT_MONEY,Money earned
+STAT_DELIVERIES,Loads dumped
+STAT_PIECES,Trash grabbed
+STAT_TIPS,Tips
+STAT_SMASHES,Things smashed
+STAT_CHAIN,Best chain

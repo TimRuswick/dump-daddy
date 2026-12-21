@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SmashDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/smash_def.gd" id="x0"]
+
+[resource]
+script = ExtResource("x0")
+name_key = "SMASH_SIGN"
+color = Color(0.7843, 0.2157, 0.1765, 1)
+sound = &"smash_metal"
+tip = 8
+fine = 20
+speed_loss = 0.006
+shake = 0.12
+hit_pause = 0.0
+bits = 8
+throw_forward = 1.1
+throw_up = 5.0
+throw_up_per_speed = 0.18
+spin = 12.0
+is_heavy = false

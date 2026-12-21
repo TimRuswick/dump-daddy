@@ -1,0 +1,327 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/dump/tipping_pad.glb" id="r1"]
+[ext_resource type="PackedScene" path="res://scenes/entities/dump/trash_mountain.tscn" id="r2"]
+[ext_resource type="PackedScene" path="res://scenes/entities/dump/crane.tscn" id="r3"]
+[ext_resource type="PackedScene" path="res://scenes/entities/dump/dump_office.tscn" id="r4"]
+[ext_resource type="PackedScene" path="res://scenes/entities/dump/dump_sign.tscn" id="r5"]
+[ext_resource type="PackedScene" path="res://scenes/entities/dump/heap_medium.tscn" id="r6"]
+[ext_resource type="PackedScene" path="res://scenes/entities/dump/heap_small.tscn" id="r7"]
+[ext_resource type="PackedScene" path="res://scenes/entities/dump/car_cubes.tscn" id="r8"]
+[ext_resource type="PackedScene" path="res://scenes/entities/dump/dump_wall.tscn" id="r9"]
+[ext_resource type="PackedScene" path="res://scenes/entities/dump/ramp.tscn" id="r10"]
+[ext_resource type="PackedScene" path="res://scenes/entities/smash/props/tire_stack.tscn" id="r11"]
+[ext_resource type="PackedScene" path="res://scenes/entities/smash/props/shopping_cart.tscn" id="r12"]
+[ext_resource type="PackedScene" path="res://scenes/entities/smash/props/cone.tscn" id="r13"]
+[ext_resource type="PackedScene" path="res://scenes/entities/smash/props/dumpster.tscn" id="r14"]
+[ext_resource type="PackedScene" path="res://scenes/entities/smash/props/trash_can.tscn" id="r15"]
+[ext_resource type="Resource" path="res://assets/data/jobs/bag_day.tres" id="r16"]
+[ext_resource type="Script" path="res://scripts/defs/job_def.gd" id="r17"]
+[ext_resource type="PackedScene" path="res://scenes/entities/job_arch/job_arch.tscn" id="r18"]
+[ext_resource type="Resource" path="res://assets/data/jobs/junk_haul.tres" id="r19"]
+[ext_resource type="Resource" path="res://assets/data/jobs/toxic_flats.tres" id="r20"]
+[ext_resource type="Resource" path="res://assets/data/jobs/blue_bins.tres" id="r21"]
+[ext_resource type="Resource" path="res://assets/data/jobs/estate_clear_out.tres" id="r22"]
+[ext_resource type="Resource" path="res://assets/data/jobs/toxic_snob.tres" id="r23"]
+
+[node name="Dump" type="Node3D"]
+
+[node name="Solid" type="Node3D" parent="."]
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Arches" type="Node3D" parent="."]
+
+[node name="Pad" parent="." instance=ExtResource("r1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+
+[node name="TrashMountain" parent="Solid" instance=ExtResource("r2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, -62)
+
+[node name="Crane" parent="Solid" instance=ExtResource("r3")]
+transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, 27, 0.08, -50)
+
+[node name="DumpOffice" parent="Solid" instance=ExtResource("r4")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -26, 0.08, 70)
+
+[node name="DumpSign" parent="Solid" instance=ExtResource("r5")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -62, 0.08, -30)
+
+[node name="DumpSign2" parent="Solid" instance=ExtResource("r5")]
+transform = Transform3D(-0.5299, 0, -0.848, 0, 1, 0, 0.848, 0, -0.5299, 86, 0.08, 52)
+
+[node name="HeapMedium" parent="Solid" instance=ExtResource("r6")]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, -22, 0.08, -74)
+
+[node name="HeapMedium2" parent="Solid" instance=ExtResource("r6")]
+transform = Transform3D(0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, 0.1736, 24, 0.08, -78)
+
+[node name="HeapMedium3" parent="Solid" instance=ExtResource("r6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0.08, 66)
+
+[node name="HeapMedium4" parent="Solid" instance=ExtResource("r6")]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, 52, 0.08, -78)
+
+[node name="HeapMedium5" parent="Solid" instance=ExtResource("r6")]
+transform = Transform3D(0.5, 0, 0.866, 0, 1, 0, -0.866, 0, 0.5, -52, 0.08, 76)
+
+[node name="HeapSmall" parent="Solid" instance=ExtResource("r7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 0.08, -60)
+
+[node name="HeapSmall2" parent="Solid" instance=ExtResource("r7")]
+transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, 44, 0.08, -64)
+
+[node name="HeapSmall3" parent="Solid" instance=ExtResource("r7")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 16, 0.08, 76)
+
+[node name="HeapSmall4" parent="Solid" instance=ExtResource("r7")]
+transform = Transform3D(0.9659, 0, 0.2588, 0, 1, 0, -0.2588, 0, 0.9659, 48, 0.08, 74)
+
+[node name="HeapSmall5" parent="Solid" instance=ExtResource("r7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.08, 82)
+
+[node name="HeapSmall6" parent="Solid" instance=ExtResource("r7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66, 0.08, 86)
+
+[node name="HeapSmall7" parent="Solid" instance=ExtResource("r7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 0.08, -88)
+
+[node name="CarCubes" parent="Solid" instance=ExtResource("r8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.08, 60)
+
+[node name="CarCubes2" parent="Solid" instance=ExtResource("r8")]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -46, 0.08, -78)
+
+[node name="CarCubes3" parent="Solid" instance=ExtResource("r8")]
+transform = Transform3D(0.342, 0, 0.9397, 0, 1, 0, -0.9397, 0, 0.342, 40, 0.08, 84)
+
+[node name="DumpWall" parent="Solid" instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70, 0.08, -93)
+
+[node name="DumpWall2" parent="Solid" instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70, 0.08, 93)
+
+[node name="DumpWall3" parent="Solid" instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61, 0.08, -93)
+
+[node name="DumpWall4" parent="Solid" instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61, 0.08, 93)
+
+[node name="DumpWall5" parent="Solid" instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52, 0.08, -93)
+
+[node name="DumpWall6" parent="Solid" instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52, 0.08, 93)
+
+[node name="DumpWall7" parent="Solid" instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 0.08, -93)
+
+[node name="DumpWall8" parent="Solid" instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 0.08, 93)
+
+[node name="DumpWall9" parent="Solid" instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0.08, -93)
+
+[node name="DumpWall10" parent="Solid" instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0.08, 93)
+
+[node name="DumpWall11" parent="Solid" instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0.08, -93)
+
+[node name="DumpWall12" parent="Solid" instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0.08, 93)
+
+[node name="DumpWall13" parent="Solid" instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0.08, -93)
+
+[node name="DumpWall14" parent="Solid" instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0.08, 93)
+
+[node name="DumpWall15" parent="Solid" instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.08, -93)
+
+[node name="DumpWall16" parent="Solid" instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.08, 93)
+
+[node name="DumpWall17" parent="Solid" instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.08, -93)
+
+[node name="DumpWall18" parent="Solid" instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.08, 93)
+
+[node name="DumpWall19" parent="Solid" instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.08, -93)
+
+[node name="DumpWall20" parent="Solid" instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.08, 93)
+
+[node name="DumpWall21" parent="Solid" instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.08, -93)
+
+[node name="DumpWall22" parent="Solid" instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.08, 93)
+
+[node name="DumpWall23" parent="Solid" instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 0.08, -93)
+
+[node name="DumpWall24" parent="Solid" instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 0.08, 93)
+
+[node name="DumpWall25" parent="Solid" instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 0.08, -93)
+
+[node name="DumpWall26" parent="Solid" instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 0.08, 93)
+
+[node name="DumpWall27" parent="Solid" instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47, 0.08, -93)
+
+[node name="DumpWall28" parent="Solid" instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47, 0.08, 93)
+
+[node name="DumpWall29" parent="Solid" instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0.08, -93)
+
+[node name="DumpWall30" parent="Solid" instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0.08, 93)
+
+[node name="DumpWall31" parent="Solid" instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65, 0.08, -93)
+
+[node name="DumpWall32" parent="Solid" instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65, 0.08, 93)
+
+[node name="Ramp" parent="Solid" instance=ExtResource("r10")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -50, 0.08, 30)
+
+[node name="Ramp2" parent="Solid" instance=ExtResource("r10")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.08, 36)
+
+[node name="TireStack" parent="Props" instance=ExtResource("r11")]
+transform = Transform3D(-0.9912, 0, 0.1323, 0, 1, 0, -0.1323, 0, -0.9912, -39.3137, 0.08, -68.2554)
+
+[node name="ShoppingCart" parent="Props" instance=ExtResource("r12")]
+transform = Transform3D(0.3117, 0, -0.9502, 0, 1, 0, 0.9502, 0, 0.3117, -58.287, 0.08, -82.5914)
+
+[node name="Cone" parent="Props" instance=ExtResource("r13")]
+transform = Transform3D(0.4644, 0, -0.8856, 0, 1, 0, 0.8856, 0, 0.4644, -0.2316, 0.08, -38.4106)
+
+[node name="Dumpster" parent="Props" instance=ExtResource("r14")]
+transform = Transform3D(0.4758, 0, -0.8796, 0, 1, 0, 0.8796, 0, 0.4758, -35.9765, 0.08, 76.189)
+
+[node name="TrashCan" parent="Props" instance=ExtResource("r15")]
+transform = Transform3D(0.51, 0, 0.8602, 0, 1, 0, -0.8602, 0, 0.51, 34.8648, 0.08, 51.677)
+
+[node name="Cone2" parent="Props" instance=ExtResource("r13")]
+transform = Transform3D(0.8552, 0, 0.5183, 0, 1, 0, -0.5183, 0, 0.8552, -32.3467, 0.08, 63.1793)
+
+[node name="TrashCan2" parent="Props" instance=ExtResource("r15")]
+transform = Transform3D(0.4383, 0, 0.8988, 0, 1, 0, -0.8988, 0, 0.4383, 8.7607, 0.08, 29.5327)
+
+[node name="ShoppingCart2" parent="Props" instance=ExtResource("r12")]
+transform = Transform3D(0.999, 0, 0.0453, 0, 1, 0, -0.0453, 0, 0.999, -8.4336, 0.08, -70.6325)
+
+[node name="ShoppingCart3" parent="Props" instance=ExtResource("r12")]
+transform = Transform3D(0.5778, 0, -0.8162, 0, 1, 0, 0.8162, 0, 0.5778, -32.0476, 0.08, 35.244)
+
+[node name="Dumpster2" parent="Props" instance=ExtResource("r14")]
+transform = Transform3D(0.873, 0, 0.4877, 0, 1, 0, -0.4877, 0, 0.873, -49.0283, 0.08, -33.5208)
+
+[node name="TrashCan3" parent="Props" instance=ExtResource("r15")]
+transform = Transform3D(0.9141, 0, 0.4054, 0, 1, 0, -0.4054, 0, 0.9141, 21.1142, 0.08, -61.0492)
+
+[node name="TireStack2" parent="Props" instance=ExtResource("r11")]
+transform = Transform3D(-0.0192, 0, -0.9998, 0, 1, 0, 0.9998, 0, -0.0192, -12.6502, 0.08, -54.403)
+
+[node name="TrashCan4" parent="Props" instance=ExtResource("r15")]
+transform = Transform3D(0.7197, 0, 0.6943, 0, 1, 0, -0.6943, 0, 0.7197, -61.9907, 0.08, -46.6345)
+
+[node name="Dumpster3" parent="Props" instance=ExtResource("r14")]
+transform = Transform3D(0.964, 0, 0.2658, 0, 1, 0, -0.2658, 0, 0.964, 51.4955, 0.08, -35.961)
+
+[node name="ShoppingCart4" parent="Props" instance=ExtResource("r12")]
+transform = Transform3D(-0.0949, 0, -0.9955, 0, 1, 0, 0.9955, 0, -0.0949, 20.6479, 0.08, 68.0996)
+
+[node name="TireStack3" parent="Props" instance=ExtResource("r11")]
+transform = Transform3D(0.644, 0, -0.765, 0, 1, 0, 0.765, 0, 0.644, -32.4305, 0.08, 80.1532)
+
+[node name="TireStack4" parent="Props" instance=ExtResource("r11")]
+transform = Transform3D(-0.2694, 0, 0.963, 0, 1, 0, -0.963, 0, -0.2694, 43.0358, 0.08, 30.9675)
+
+[node name="Cone3" parent="Props" instance=ExtResource("r13")]
+transform = Transform3D(-0.4889, 0, 0.8723, 0, 1, 0, -0.8723, 0, -0.4889, -52.2631, 0.08, -20.3588)
+
+[node name="Cone4" parent="Props" instance=ExtResource("r13")]
+transform = Transform3D(-0.6622, 0, 0.7493, 0, 1, 0, -0.7493, 0, -0.6622, -68.7785, 0.08, -78.2949)
+
+[node name="TireStack5" parent="Props" instance=ExtResource("r11")]
+transform = Transform3D(0.9313, 0, 0.3643, 0, 1, 0, -0.3643, 0, 0.9313, -43.0592, 0.08, 71.6431)
+
+[node name="Dumpster4" parent="Props" instance=ExtResource("r14")]
+transform = Transform3D(-0.9581, 0, -0.2864, 0, 1, 0, 0.2864, 0, -0.9581, 17.9875, 0.08, -60.2618)
+
+[node name="Dumpster5" parent="Props" instance=ExtResource("r14")]
+transform = Transform3D(0.7191, 0, 0.6949, 0, 1, 0, -0.6949, 0, 0.7191, 5.7465, 0.08, -30.7135)
+
+[node name="TireStack6" parent="Props" instance=ExtResource("r11")]
+transform = Transform3D(-0.5796, 0, -0.8149, 0, 1, 0, 0.8149, 0, -0.5796, -1.1986, 0.08, 47.0922)
+
+[node name="Dumpster6" parent="Props" instance=ExtResource("r14")]
+transform = Transform3D(-0.8464, 0, 0.5325, 0, 1, 0, -0.5325, 0, -0.8464, -43.966, 0.08, -51.2951)
+
+[node name="TrashCan5" parent="Props" instance=ExtResource("r15")]
+transform = Transform3D(-0.6007, 0, -0.7994, 0, 1, 0, 0.7994, 0, -0.6007, -65.207, 0.08, -13.55)
+
+[node name="TrashCan6" parent="Props" instance=ExtResource("r15")]
+transform = Transform3D(0.9803, 0, 0.1976, 0, 1, 0, -0.1976, 0, 0.9803, -14.3812, 0.08, -48.8962)
+
+[node name="TrashCan7" parent="Props" instance=ExtResource("r15")]
+transform = Transform3D(0.1398, 0, -0.9902, 0, 1, 0, 0.9902, 0, 0.1398, -36.9288, 0.08, -44.3091)
+
+[node name="Cone5" parent="Props" instance=ExtResource("r13")]
+transform = Transform3D(0.9486, 0, 0.3166, 0, 1, 0, -0.3166, 0, 0.9486, -15.7725, 0.08, -40.9898)
+
+[node name="TireStack7" parent="Props" instance=ExtResource("r11")]
+transform = Transform3D(0.9727, 0, -0.2319, 0, 1, 0, 0.2319, 0, 0.9727, 50.6443, 0.08, 11.2392)
+
+[node name="Dumpster7" parent="Props" instance=ExtResource("r14")]
+transform = Transform3D(-0.9994, 0, 0.0359, 0, 1, 0, -0.0359, 0, -0.9994, 14.8858, 0.08, 63.7945)
+
+[node name="Cone6" parent="Props" instance=ExtResource("r13")]
+transform = Transform3D(-0.5176, 0, 0.8556, 0, 1, 0, -0.8556, 0, -0.5176, -57.9219, 0.08, -49.7215)
+
+[node name="Cone7" parent="Props" instance=ExtResource("r13")]
+transform = Transform3D(0.3961, 0, -0.9182, 0, 1, 0, 0.9182, 0, 0.3961, 15.3982, 0.08, 51.5148)
+
+[node name="ShoppingCart5" parent="Props" instance=ExtResource("r12")]
+transform = Transform3D(-0.528, 0, 0.8492, 0, 1, 0, -0.8492, 0, -0.528, -1.3569, 0.08, 26.6139)
+
+[node name="ArchBags" parent="Arches" instance=ExtResource("r18")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -30, 0.08, 0)
+offers = Array[ExtResource("r17")]([ExtResource("r16")])
+shows_every = 1
+
+[node name="ArchJunk" parent="Arches" instance=ExtResource("r18")]
+transform = Transform3D(0.4226, 0, -0.9063, 0, 1, 0, 0.9063, 0, 0.4226, -26, 0.08, -21)
+offers = Array[ExtResource("r17")]([ExtResource("r19")])
+shows_every = 1
+
+[node name="ArchToxicFlats" parent="Arches" instance=ExtResource("r18")]
+transform = Transform3D(-0.4226, 0, -0.9063, 0, 1, 0, 0.9063, 0, -0.4226, -26, 0.08, 21)
+offers = Array[ExtResource("r17")]([ExtResource("r20")])
+shows_every = 3
+
+[node name="ArchBlueBins" parent="Arches" instance=ExtResource("r18")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 30, 0.08, 0)
+offers = Array[ExtResource("r17")]([ExtResource("r21")])
+shows_every = 1
+
+[node name="ArchEstate" parent="Arches" instance=ExtResource("r18")]
+transform = Transform3D(0.4226, 0, 0.9063, 0, 1, 0, -0.9063, 0, 0.4226, 26, 0.08, -21)
+offers = Array[ExtResource("r17")]([ExtResource("r22")])
+shows_every = 1
+
+[node name="ArchToxicSnob" parent="Arches" instance=ExtResource("r18")]
+transform = Transform3D(-0.4226, 0, 0.9063, 0, 1, 0, -0.9063, 0, -0.4226, 26, 0.08, 21)
+offers = Array[ExtResource("r17")]([ExtResource("r23")])
+shows_every = 3

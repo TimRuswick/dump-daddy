@@ -1,0 +1,368 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/traffic.gd" id="r1"]
+[ext_resource type="PackedScene" path="res://scenes/entities/smash/vehicles/junk_hatch_teal.tscn" id="r2"]
+[ext_resource type="PackedScene" path="res://scenes/entities/smash/vehicles/junk_pickup_primer.tscn" id="r3"]
+[ext_resource type="PackedScene" path="res://scenes/entities/smash/vehicles/junk_sedan_plum.tscn" id="r4"]
+[ext_resource type="PackedScene" path="res://scenes/entities/smash/vehicles/junk_van_tan.tscn" id="r5"]
+[ext_resource type="PackedScene" path="res://scenes/entities/smash/vehicles/junk_hatch_rust.tscn" id="r6"]
+[ext_resource type="PackedScene" path="res://scenes/entities/smash/vehicles/junk_sedan_mustard.tscn" id="r7"]
+[ext_resource type="PackedScene" path="res://scenes/entities/smash/vehicles/lux_coupe_teal.tscn" id="r8"]
+[ext_resource type="PackedScene" path="res://scenes/entities/smash/vehicles/lux_coupe_white.tscn" id="r9"]
+[ext_resource type="PackedScene" path="res://scenes/entities/smash/vehicles/lux_suv_black.tscn" id="r10"]
+[ext_resource type="PackedScene" path="res://scenes/entities/smash/vehicles/lux_suv_white.tscn" id="r11"]
+
+[sub_resource type="Curve3D" id="s1"]
+bake_interval = 2.0
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -228.6607, 0, -47.8749, 0, 0, 0, 0, 0, 0, -228.3007, 0, -51.1149, 0, 0, 0, 0, 0, 0, -227.2207, 0, -53.6349, 0, 0, 0, 0, 0, 0, -225.4207, 0, -55.4349, 0, 0, 0, 0, 0, 0, -222.9007, 0, -56.5149, 0, 0, 0, 0, 0, 0, -219.6607, 0, -56.8749, 0, 0, 0, 0, 0, 0, -100.3393, 0, -56.8749, 0, 0, 0, 0, 0, 0, -97.0993, 0, -56.5149, 0, 0, 0, 0, 0, 0, -94.5793, 0, -55.4349, 0, 0, 0, 0, 0, 0, -92.7793, 0, -53.6349, 0, 0, 0, 0, 0, 0, -91.6993, 0, -51.1149, 0, 0, 0, 0, 0, 0, -91.3393, 0, -47.8749, 0, 0, 0, 0, 0, 0, -91.3393, 0, -12.1251, 0, 0, 0, 0, 0, 0, -91.6993, 0, -8.8851, 0, 0, 0, 0, 0, 0, -92.7793, 0, -6.3651, 0, 0, 0, 0, 0, 0, -94.5793, 0, -4.5651, 0, 0, 0, 0, 0, 0, -97.0993, 0, -3.4851, 0, 0, 0, 0, 0, 0, -100.3393, 0, -3.1251, 0, 0, 0, 0, 0, 0, -219.6607, 0, -3.1251, 0, 0, 0, 0, 0, 0, -222.9007, 0, -3.4851, 0, 0, 0, 0, 0, 0, -225.4207, 0, -4.5651, 0, 0, 0, 0, 0, 0, -227.2207, 0, -6.3651, 0, 0, 0, 0, 0, 0, -228.3007, 0, -8.8851, 0, 0, 0, 0, 0, 0, -228.6607, 0, -12.1251, 0, 0, 0, 0, 0, 0, -228.6607, 0, -47.8749),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 25
+
+[sub_resource type="Curve3D" id="s2"]
+bake_interval = 2.0
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -298.6607, 0, 12.1251, 0, 0, 0, 0, 0, 0, -298.3007, 0, 8.8851, 0, 0, 0, 0, 0, 0, -297.2207, 0, 6.3651, 0, 0, 0, 0, 0, 0, -295.4207, 0, 4.5651, 0, 0, 0, 0, 0, 0, -292.9007, 0, 3.4851, 0, 0, 0, 0, 0, 0, -289.6607, 0, 3.1251, 0, 0, 0, 0, 0, 0, -170.3393, 0, 3.1251, 0, 0, 0, 0, 0, 0, -167.0993, 0, 3.4851, 0, 0, 0, 0, 0, 0, -164.5793, 0, 4.5651, 0, 0, 0, 0, 0, 0, -162.7793, 0, 6.3651, 0, 0, 0, 0, 0, 0, -161.6993, 0, 8.8851, 0, 0, 0, 0, 0, 0, -161.3393, 0, 12.1251, 0, 0, 0, 0, 0, 0, -161.3393, 0, 47.8749, 0, 0, 0, 0, 0, 0, -161.6993, 0, 51.1149, 0, 0, 0, 0, 0, 0, -162.7793, 0, 53.6349, 0, 0, 0, 0, 0, 0, -164.5793, 0, 55.4349, 0, 0, 0, 0, 0, 0, -167.0993, 0, 56.5149, 0, 0, 0, 0, 0, 0, -170.3393, 0, 56.8749, 0, 0, 0, 0, 0, 0, -289.6607, 0, 56.8749, 0, 0, 0, 0, 0, 0, -292.9007, 0, 56.5149, 0, 0, 0, 0, 0, 0, -295.4207, 0, 55.4349, 0, 0, 0, 0, 0, 0, -297.2207, 0, 53.6349, 0, 0, 0, 0, 0, 0, -298.3007, 0, 51.1149, 0, 0, 0, 0, 0, 0, -298.6607, 0, 47.8749, 0, 0, 0, 0, 0, 0, -298.6607, 0, 12.1251),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 25
+
+[sub_resource type="Curve3D" id="s3"]
+bake_interval = 2.0
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -301.6869, 0, 53.952, 0, 0, 0, 0, 0, 0, -301.3269, 0, 57.192, 0, 0, 0, 0, 0, 0, -300.2469, 0, 59.712, 0, 0, 0, 0, 0, 0, -298.4469, 0, 61.512, 0, 0, 0, 0, 0, 0, -295.9269, 0, 62.592, 0, 0, 0, 0, 0, 0, -292.6869, 0, 62.952, 0, 0, 0, 0, 0, 0, -97.3131, 0, 62.952, 0, 0, 0, 0, 0, 0, -94.0731, 0, 62.592, 0, 0, 0, 0, 0, 0, -91.5531, 0, 61.512, 0, 0, 0, 0, 0, 0, -89.7531, 0, 59.712, 0, 0, 0, 0, 0, 0, -88.6731, 0, 57.192, 0, 0, 0, 0, 0, 0, -88.3131, 0, 53.952, 0, 0, 0, 0, 0, 0, -88.3131, 0, -53.952, 0, 0, 0, 0, 0, 0, -88.6731, 0, -57.192, 0, 0, 0, 0, 0, 0, -89.7531, 0, -59.712, 0, 0, 0, 0, 0, 0, -91.5531, 0, -61.512, 0, 0, 0, 0, 0, 0, -94.0731, 0, -62.592, 0, 0, 0, 0, 0, 0, -97.3131, 0, -62.952, 0, 0, 0, 0, 0, 0, -292.6869, 0, -62.952, 0, 0, 0, 0, 0, 0, -295.9269, 0, -62.592, 0, 0, 0, 0, 0, 0, -298.4469, 0, -61.512, 0, 0, 0, 0, 0, 0, -300.2469, 0, -59.712, 0, 0, 0, 0, 0, 0, -301.3269, 0, -57.192, 0, 0, 0, 0, 0, 0, -301.6869, 0, -53.952, 0, 0, 0, 0, 0, 0, -301.6869, 0, 53.952),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 25
+
+[sub_resource type="Curve3D" id="s4"]
+bake_interval = 2.0
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -65.9851, 0, 109.5355, 0, 0, 0, 0, 0, 0, -73.8238, 0, 108.6981, 0, 0, 0, 0, 0, 0, -77.2241, 0, 107.2589, 0, 0, 0, 0, 0, 0, -78.1053, 0, 106.8461, 0, 0, 0, 0, 0, 0, -78.9449, 0, 106.3713, 0, 0, 0, 0, 0, 0, -79.7427, 0, 105.8345, 0, 0, 0, 0, 0, 0, -80.4989, 0, 105.2357, 0, 0, 0, 0, 0, 0, -81.2133, 0, 104.575, 0, 0, 0, 0, 0, 0, -81.5986, 0, 104.1907, 0, 0, 0, 0, 0, 0, -82.2613, 0, 103.478, 0, 0, 0, 0, 0, 0, -82.8621, 0, 102.7235, 0, 0, 0, 0, 0, 0, -83.401, 0, 101.9271, 0, 0, 0, 0, 0, 0, -83.8781, 0, 101.0888, 0, 0, 0, 0, 0, 0, -84.2932, 0, 100.2087, 0, 0, 0, 0, 0, 0, -85.7416, 0, 96.8123, 0, 0, 0, 0, 0, 0, -86.6, 0, 88.9825, 0, 0, 0, 0, 0, 0, -86.6, 0, -88.9825, 0, 0, 0, 0, 0, 0, -85.7416, 0, -96.8123, 0, 0, 0, 0, 0, 0, -84.2932, 0, -100.2087, 0, 0, 0, 0, 0, 0, -83.8781, 0, -101.0888, 0, 0, 0, 0, 0, 0, -83.401, 0, -101.9271, 0, 0, 0, 0, 0, 0, -82.8621, 0, -102.7235, 0, 0, 0, 0, 0, 0, -82.2613, 0, -103.478, 0, 0, 0, 0, 0, 0, -81.5986, 0, -104.1907, 0, 0, 0, 0, 0, 0, -81.2133, 0, -104.575, 0, 0, 0, 0, 0, 0, -80.4989, 0, -105.2357, 0, 0, 0, 0, 0, 0, -79.7427, 0, -105.8345, 0, 0, 0, 0, 0, 0, -78.9449, 0, -106.3713, 0, 0, 0, 0, 0, 0, -78.1053, 0, -106.8461, 0, 0, 0, 0, 0, 0, -77.2241, 0, -107.2589, 0, 0, 0, 0, 0, 0, -73.8238, 0, -108.6981, 0, 0, 0, 0, 0, 0, -65.9851, 0, -109.5355, 0, 0, 0, 0, 0, 0, 60.9054, 0, -109.1943, 0, 0, 0, 0, 0, 0, 62.1484, 0, -109.1247, 0, 0, 0, 0, 0, 0, 63.3302, 0, -108.9257, 0, 0, 0, 0, 0, 0, 64.4671, 0, -108.598, 0, 0, 0, 0, 0, 0, 65.5736, 0, -108.1376, 0, 0, 0, 0, 0, 0, 66.6989, 0, -107.5129, 0, 0, 0, 0, 0, 0, 70.7653, 0, -104.9756, 0, 0, 0, 0, 0, 0, 77.9427, 0, -99.7622, 0, 0, 0, 0, 0, 0, 84.7119, 0, -94.0821, 0, 0, 0, 0, 0, 0, 91.0684, 0, -87.9437, 0, 0, 0, 0, 0, 0, 96.9812, 0, -81.3769, 0, 0, 0, 0, 0, 0, 102.4216, 0, -74.4136, 0, 0, 0, 0, 0, 0, 107.3629, 0, -67.0878, 0, 0, 0, 0, 0, 0, 111.7812, 0, -59.4351, 0, 0, 0, 0, 0, 0, 115.6549, 0, -51.4929, 0, 0, 0, 0, 0, 0, 118.9651, 0, -43.2998, 0, 0, 0, 0, 0, 0, 121.6957, 0, -34.8957, 0, 0, 0, 0, 0, 0, 123.8335, 0, -26.3216, 0, 0, 0, 0, 0, 0, 125.3679, 0, -17.6193, 0, 0, 0, 0, 0, 0, 126.2916, 0, -8.8312, 0, 0, 0, 0, 0, 0, 126.6, 0, 0, 0, 0, 0, 0, 0, 0, 126.2916, 0, 8.8312, 0, 0, 0, 0, 0, 0, 125.3679, 0, 17.6193, 0, 0, 0, 0, 0, 0, 123.8335, 0, 26.3216, 0, 0, 0, 0, 0, 0, 121.6957, 0, 34.8957, 0, 0, 0, 0, 0, 0, 118.9651, 0, 43.2998, 0, 0, 0, 0, 0, 0, 115.6549, 0, 51.4929, 0, 0, 0, 0, 0, 0, 111.7812, 0, 59.4351, 0, 0, 0, 0, 0, 0, 107.3629, 0, 67.0878, 0, 0, 0, 0, 0, 0, 102.4216, 0, 74.4136, 0, 0, 0, 0, 0, 0, 96.9812, 0, 81.3769, 0, 0, 0, 0, 0, 0, 91.0684, 0, 87.9437, 0, 0, 0, 0, 0, 0, 84.7119, 0, 94.0821, 0, 0, 0, 0, 0, 0, 77.9427, 0, 99.7622, 0, 0, 0, 0, 0, 0, 70.7653, 0, 104.9756, 0, 0, 0, 0, 0, 0, 66.6989, 0, 107.5129, 0, 0, 0, 0, 0, 0, 65.5736, 0, 108.1376, 0, 0, 0, 0, 0, 0, 64.4671, 0, 108.598, 0, 0, 0, 0, 0, 0, 63.3302, 0, 108.9257, 0, 0, 0, 0, 0, 0, 62.1484, 0, 109.1247, 0, 0, 0, 0, 0, 0, 60.9054, 0, 109.1943, 0, 0, 0, 0, 0, 0, -65.9851, 0, 109.5355),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 74
+
+[sub_resource type="Curve3D" id="s5"]
+bake_interval = 2.0
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 60.9282, 0, 115.9943, 0, 0, 0, 0, 0, 0, 62.9021, 0, 115.8828, 0, 0, 0, 0, 0, 0, 64.838, 0, 115.5564, 0, 0, 0, 0, 0, 0, 66.7194, 0, 115.0142, 0, 0, 0, 0, 0, 0, 68.5321, 0, 114.2602, 0, 0, 0, 0, 0, 0, 70.2267, 0, 113.3262, 0, 0, 0, 0, 0, 0, 74.6248, 0, 110.5742, 0, 0, 0, 0, 0, 0, 82.1292, 0, 105.1206, 0, 0, 0, 0, 0, 0, 89.262, 0, 99.1355, 0, 0, 0, 0, 0, 0, 95.9599, 0, 92.6674, 0, 0, 0, 0, 0, 0, 102.1903, 0, 85.7479, 0, 0, 0, 0, 0, 0, 107.9229, 0, 78.4106, 0, 0, 0, 0, 0, 0, 113.1296, 0, 70.6912, 0, 0, 0, 0, 0, 0, 117.7852, 0, 62.6275, 0, 0, 0, 0, 0, 0, 121.867, 0, 54.2587, 0, 0, 0, 0, 0, 0, 125.355, 0, 45.6255, 0, 0, 0, 0, 0, 0, 128.2323, 0, 36.77, 0, 0, 0, 0, 0, 0, 130.4849, 0, 27.7354, 0, 0, 0, 0, 0, 0, 132.1018, 0, 18.5657, 0, 0, 0, 0, 0, 0, 133.075, 0, 9.3055, 0, 0, 0, 0, 0, 0, 133.4, 0, 0, 0, 0, 0, 0, 0, 0, 133.075, 0, -9.3055, 0, 0, 0, 0, 0, 0, 132.1018, 0, -18.5657, 0, 0, 0, 0, 0, 0, 130.4849, 0, -27.7354, 0, 0, 0, 0, 0, 0, 128.2323, 0, -36.77, 0, 0, 0, 0, 0, 0, 125.355, 0, -45.6255, 0, 0, 0, 0, 0, 0, 121.867, 0, -54.2587, 0, 0, 0, 0, 0, 0, 117.7852, 0, -62.6275, 0, 0, 0, 0, 0, 0, 113.1296, 0, -70.6912, 0, 0, 0, 0, 0, 0, 107.9229, 0, -78.4106, 0, 0, 0, 0, 0, 0, 102.1903, 0, -85.7479, 0, 0, 0, 0, 0, 0, 95.9599, 0, -92.6674, 0, 0, 0, 0, 0, 0, 89.262, 0, -99.1355, 0, 0, 0, 0, 0, 0, 82.1292, 0, -105.1206, 0, 0, 0, 0, 0, 0, 74.6248, 0, -110.5742, 0, 0, 0, 0, 0, 0, 70.2267, 0, -113.3262, 0, 0, 0, 0, 0, 0, 68.5321, 0, -114.2602, 0, 0, 0, 0, 0, 0, 66.7194, 0, -115.0142, 0, 0, 0, 0, 0, 0, 64.838, 0, -115.5564, 0, 0, 0, 0, 0, 0, 62.9021, 0, -115.8828, 0, 0, 0, 0, 0, 0, 60.9282, 0, -115.9943, 0, 0, 0, 0, 0, 0, -66.015, 0, -116.3354, 0, 0, 0, 0, 0, 0, -75.4563, 0, -115.2993, 0, 0, 0, 0, 0, 0, -79.8828, 0, -113.4057, 0, 0, 0, 0, 0, 0, -81.1951, 0, -112.7854, 0, 0, 0, 0, 0, 0, -82.4457, 0, -112.0737, 0, 0, 0, 0, 0, 0, -83.6344, 0, -111.2706, 0, 0, 0, 0, 0, 0, -84.7615, 0, -110.3761, 0, 0, 0, 0, 0, 0, -85.8267, 0, -109.3902, 0, 0, 0, 0, 0, 0, -86.4014, 0, -108.8171, 0, 0, 0, 0, 0, 0, -87.3902, 0, -107.7544, 0, 0, 0, 0, 0, 0, -88.2877, 0, -106.6298, 0, 0, 0, 0, 0, 0, -89.094, 0, -105.4432, 0, 0, 0, 0, 0, 0, -89.8091, 0, -104.1946, 0, 0, 0, 0, 0, 0, -90.4329, 0, -102.8839, 0, 0, 0, 0, 0, 0, -92.3384, 0, -98.4626, 0, 0, 0, 0, 0, 0, -93.4, 0, -89.0175, 0, 0, 0, 0, 0, 0, -93.4, 0, 89.0175, 0, 0, 0, 0, 0, 0, -92.3384, 0, 98.4626, 0, 0, 0, 0, 0, 0, -90.4329, 0, 102.8839, 0, 0, 0, 0, 0, 0, -89.8091, 0, 104.1946, 0, 0, 0, 0, 0, 0, -89.094, 0, 105.4432, 0, 0, 0, 0, 0, 0, -88.2877, 0, 106.6298, 0, 0, 0, 0, 0, 0, -87.3902, 0, 107.7544, 0, 0, 0, 0, 0, 0, -86.4014, 0, 108.8171, 0, 0, 0, 0, 0, 0, -85.8267, 0, 109.3902, 0, 0, 0, 0, 0, 0, -84.7615, 0, 110.3761, 0, 0, 0, 0, 0, 0, -83.6344, 0, 111.2706, 0, 0, 0, 0, 0, 0, -82.4457, 0, 112.0737, 0, 0, 0, 0, 0, 0, -81.1951, 0, 112.7854, 0, 0, 0, 0, 0, 0, -79.8828, 0, 113.4057, 0, 0, 0, 0, 0, 0, -75.4563, 0, 115.2993, 0, 0, 0, 0, 0, 0, -66.015, 0, 116.3354, 0, 0, 0, 0, 0, 0, 60.9282, 0, 115.9943),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 74
+
+[sub_resource type="Curve3D" id="s6"]
+bake_interval = 2.0
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 99.0923, 0, -86.6993, 0, 0, 0, 0, 0, 0, 98.0996, 0, -87.2825, 0, 0, 0, 0, 0, 0, 97.5395, 0, -87.9408, 0, 0, 0, 0, 0, 0, 97.412, 0, -88.6744, 0, 0, 0, 0, 0, 0, 97.717, 0, -89.4832, 0, 0, 0, 0, 0, 0, 98.4546, 0, -90.3673, 0, 0, 0, 0, 0, 0, 176.6103, 0, -165.8813, 0, 0, 0, 0, 0, 0, 178.619, 0, -167.4326, 0, 0, 0, 0, 0, 0, 180.5105, 0, -168.0918, 0, 0, 0, 0, 0, 0, 182.2848, 0, -167.8587, 0, 0, 0, 0, 0, 0, 183.942, 0, -166.7335, 0, 0, 0, 0, 0, 0, 185.482, 0, -164.7161, 0, 0, 0, 0, 0, 0, 190.0086, 0, -157.1888, 0, 0, 0, 0, 0, 0, 201.5079, 0, -142.1482, 0, 0, 0, 0, 0, 0, 211.8195, 0, -126.2698, 0, 0, 0, 0, 0, 0, 220.8825, 0, -109.647, 0, 0, 0, 0, 0, 0, 225.918, 0, -102.4502, 0, 0, 0, 0, 0, 0, 227.1346, 0, -100.2228, 0, 0, 0, 0, 0, 0, 227.4885, 0, -98.2512, 0, 0, 0, 0, 0, 0, 226.9797, 0, -96.5355, 0, 0, 0, 0, 0, 0, 225.6082, 0, -95.0756, 0, 0, 0, 0, 0, 0, 223.374, 0, -93.8715, 0, 0, 0, 0, 0, 0, 122.5997, 0, -53.187, 0, 0, 0, 0, 0, 0, 121.4921, 0, -52.8728, 0, 0, 0, 0, 0, 0, 120.6291, 0, -52.9231, 0, 0, 0, 0, 0, 0, 120.0109, 0, -53.338, 0, 0, 0, 0, 0, 0, 119.6372, 0, -54.1175, 0, 0, 0, 0, 0, 0, 119.5083, 0, -55.2616, 0, 0, 0, 0, 0, 0, 119.5046, 0, -55.9984, 0, 0, 0, 0, 0, 0, 119.4351, 0, -57.3086, 0, 0, 0, 0, 0, 0, 119.24, 0, -58.5864, 0, 0, 0, 0, 0, 0, 118.9192, 0, -59.8319, 0, 0, 0, 0, 0, 0, 118.4727, 0, -61.045, 0, 0, 0, 0, 0, 0, 117.9006, 0, -62.2257, 0, 0, 0, 0, 0, 0, 114.5853, 0, -68.3065, 0, 0, 0, 0, 0, 0, 109.0071, 0, -76.8961, 0, 0, 0, 0, 0, 0, 104.8005, 0, -82.3981, 0, 0, 0, 0, 0, 0, 103.9545, 0, -83.401, 0, 0, 0, 0, 0, 0, 103.0279, 0, -84.3023, 0, 0, 0, 0, 0, 0, 102.0206, 0, -85.1019, 0, 0, 0, 0, 0, 0, 100.9327, 0, -85.7999, 0, 0, 0, 0, 0, 0, 99.764, 0, -86.3962, 0, 0, 0, 0, 0, 0, 99.0923, 0, -86.6993),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 43
+
+[sub_resource type="Curve3D" id="s7"]
+bake_interval = 2.0
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 126.2269, 0, 9.7126, 0, 0, 0, 0, 0, 0, 125.1097, 0, 19.368, 0, 0, 0, 0, 0, 0, 123.2551, 0, 28.9092, 0, 0, 0, 0, 0, 0, 120.6739, 0, 38.28, 0, 0, 0, 0, 0, 0, 119.7556, 0, 45.6805, 0, 0, 0, 0, 0, 0, 119.7115, 0, 47.9516, 0, 0, 0, 0, 0, 0, 120.18, 0, 49.9211, 0, 0, 0, 0, 0, 0, 121.1613, 0, 51.5889, 0, 0, 0, 0, 0, 0, 122.6553, 0, 52.955, 0, 0, 0, 0, 0, 0, 124.662, 0, 54.0195, 0, 0, 0, 0, 0, 0, 222.6935, 0, 93.597, 0, 0, 0, 0, 0, 0, 225.8629, 0, 94.4901, 0, 0, 0, 0, 0, 0, 228.695, 0, 94.4737, 0, 0, 0, 0, 0, 0, 231.1895, 0, 93.548, 0, 0, 0, 0, 0, 0, 233.3467, 0, 91.7129, 0, 0, 0, 0, 0, 0, 235.1663, 0, 88.9685, 0, 0, 0, 0, 0, 0, 241.5385, 0, 76.6205, 0, 0, 0, 0, 0, 0, 246.7049, 0, 57.8641, 0, 0, 0, 0, 0, 0, 250.4171, 0, 38.7666, 0, 0, 0, 0, 0, 0, 252.6532, 0, 19.4406, 0, 0, 0, 0, 0, 0, 251.3706, 0, 5.6047, 0, 0, 0, 0, 0, 0, 250.7115, 0, 2.3784, 0, 0, 0, 0, 0, 0, 249.3989, 0, -0.1311, 0, 0, 0, 0, 0, 0, 247.4328, 0, -1.9239, 0, 0, 0, 0, 0, 0, 244.8131, 0, -2.9999, 0, 0, 0, 0, 0, 0, 241.5398, 0, -3.3592, 0, 0, 0, 0, 0, 0, 135.8206, 0, -3.3868, 0, 0, 0, 0, 0, 0, 133.5613, 0, -3.1516, 0, 0, 0, 0, 0, 0, 131.6643, 0, -2.4445, 0, 0, 0, 0, 0, 0, 130.1297, 0, -1.2658, 0, 0, 0, 0, 0, 0, 128.9575, 0, 0.3848, 0, 0, 0, 0, 0, 0, 128.1477, 0, 2.5071, 0, 0, 0, 0, 0, 0, 126.2269, 0, 9.7126),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 33
+
+[sub_resource type="Curve3D" id="s8"]
+bake_interval = 2.0
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 180.785, 0, -64.3227, 0, 0, 0, 0, 0, 0, 179.9995, 0, -65.8568, 0, 0, 0, 0, 0, 0, 179.7893, 0, -67.2124, 0, 0, 0, 0, 0, 0, 180.1545, 0, -68.3895, 0, 0, 0, 0, 0, 0, 181.095, 0, -69.3882, 0, 0, 0, 0, 0, 0, 182.6109, 0, -70.2083, 0, 0, 0, 0, 0, 0, 225.9272, 0, -87.7633, 0, 0, 0, 0, 0, 0, 228.1964, 0, -88.4017, 0, 0, 0, 0, 0, 0, 230.0652, 0, -88.3153, 0, 0, 0, 0, 0, 0, 231.5335, 0, -87.5041, 0, 0, 0, 0, 0, 0, 232.6013, 0, -85.9681, 0, 0, 0, 0, 0, 0, 233.2687, 0, -83.7072, 0, 0, 0, 0, 0, 0, 234.6962, 0, -75.6917, 0, 0, 0, 0, 0, 0, 239.533, 0, -58.6133, 0, 0, 0, 0, 0, 0, 243.1287, 0, -41.2313, 0, 0, 0, 0, 0, 0, 245.4647, 0, -23.6356, 0, 0, 0, 0, 0, 0, 246.529, 0, -5.9174, 0, 0, 0, 0, 0, 0, 246.316, 0, 11.8314, 0, 0, 0, 0, 0, 0, 244.8269, 0, 29.5189, 0, 0, 0, 0, 0, 0, 242.0693, 0, 47.0535, 0, 0, 0, 0, 0, 0, 238.0575, 0, 64.3443, 0, 0, 0, 0, 0, 0, 232.8124, 0, 81.3017, 0, 0, 0, 0, 0, 0, 226.361, 0, 97.8379, 0, 0, 0, 0, 0, 0, 218.7369, 0, 113.8672, 0, 0, 0, 0, 0, 0, 209.9795, 0, 129.3066, 0, 0, 0, 0, 0, 0, 200.1341, 0, 144.076, 0, 0, 0, 0, 0, 0, 189.2519, 0, 158.0989, 0, 0, 0, 0, 0, 0, 184.9257, 0, 164.996, 0, 0, 0, 0, 0, 0, 183.46, 0, 166.8422, 0, 0, 0, 0, 0, 0, 181.8945, 0, 167.8664, 0, 0, 0, 0, 0, 0, 180.2292, 0, 168.0685, 0, 0, 0, 0, 0, 0, 178.4642, 0, 167.4485, 0, 0, 0, 0, 0, 0, 176.5993, 0, 166.0066, 0, 0, 0, 0, 0, 0, 143.0133, 0, 133.5033, 0, 0, 0, 0, 0, 0, 141.9151, 0, 132.175, 0, 0, 0, 0, 0, 0, 141.4172, 0, 130.8967, 0, 0, 0, 0, 0, 0, 141.5195, 0, 129.6685, 0, 0, 0, 0, 0, 0, 142.2222, 0, 128.4903, 0, 0, 0, 0, 0, 0, 143.5253, 0, 127.3622, 0, 0, 0, 0, 0, 0, 148.4239, 0, 123.9916, 0, 0, 0, 0, 0, 0, 156.9584, 0, 112.9939, 0, 0, 0, 0, 0, 0, 164.6798, 0, 101.4107, 0, 0, 0, 0, 0, 0, 171.5479, 0, 89.3022, 0, 0, 0, 0, 0, 0, 177.5272, 0, 76.7309, 0, 0, 0, 0, 0, 0, 182.5868, 0, 63.7622, 0, 0, 0, 0, 0, 0, 186.7004, 0, 50.463, 0, 0, 0, 0, 0, 0, 189.8467, 0, 36.9025, 0, 0, 0, 0, 0, 0, 192.0094, 0, 23.1507, 0, 0, 0, 0, 0, 0, 193.1773, 0, 9.279, 0, 0, 0, 0, 0, 0, 193.3443, 0, -4.6408, 0, 0, 0, 0, 0, 0, 192.5096, 0, -18.5366, 0, 0, 0, 0, 0, 0, 190.6775, 0, -32.3363, 0, 0, 0, 0, 0, 0, 187.8576, 0, -45.9685, 0, 0, 0, 0, 0, 0, 184.0643, 0, -59.3625, 0, 0, 0, 0, 0, 0, 180.785, 0, -64.3227),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 55
+
+[node name="Traffic" type="Node"]
+script = ExtResource("r1")
+
+[node name="Loops" type="Node3D" parent="."]
+
+[node name="Cars" type="Node3D" parent="."]
+
+[node name="flats_a" type="Path3D" parent="Loops"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+curve = SubResource("s1")
+
+[node name="Car1" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -228.6607, 0.08, -47.8749)
+loop = NodePath("../../Loops/flats_a")
+start_share = 0.02
+cruise_speed = 9
+
+[node name="Car2" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100.3393, 0.08, -56.8749)
+loop = NodePath("../../Loops/flats_a")
+start_share = 0.27
+cruise_speed = 10
+
+[node name="Car3" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -91.3393, 0.08, -12.1251)
+loop = NodePath("../../Loops/flats_a")
+start_share = 0.52
+cruise_speed = 8
+
+[node name="Car4" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -219.6607, 0.08, -3.1251)
+loop = NodePath("../../Loops/flats_a")
+start_share = 0.77
+cruise_speed = 9
+
+[node name="flats_b" type="Path3D" parent="Loops"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+curve = SubResource("s2")
+
+[node name="Car5" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -298.6607, 0.08, 12.1251)
+loop = NodePath("../../Loops/flats_b")
+start_share = 0.02
+cruise_speed = 10
+
+[node name="Car6" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -170.3393, 0.08, 3.1251)
+loop = NodePath("../../Loops/flats_b")
+start_share = 0.27
+cruise_speed = 8
+
+[node name="Car7" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -161.3393, 0.08, 47.8749)
+loop = NodePath("../../Loops/flats_b")
+start_share = 0.52
+cruise_speed = 9
+
+[node name="Car8" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -289.6607, 0.08, 56.8749)
+loop = NodePath("../../Loops/flats_b")
+start_share = 0.77
+cruise_speed = 10
+
+[node name="flats_c" type="Path3D" parent="Loops"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+curve = SubResource("s3")
+
+[node name="Car9" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -301.6869, 0.08, 53.952)
+loop = NodePath("../../Loops/flats_c")
+start_share = 0.02
+cruise_speed = 8
+
+[node name="Car10" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -295.9269, 0.08, 62.592)
+loop = NodePath("../../Loops/flats_c")
+start_share = 0.1867
+cruise_speed = 9
+
+[node name="Car11" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -91.5531, 0.08, 61.512)
+loop = NodePath("../../Loops/flats_c")
+start_share = 0.3533
+cruise_speed = 10
+
+[node name="Car12" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -88.3131, 0.08, -53.952)
+loop = NodePath("../../Loops/flats_c")
+start_share = 0.52
+cruise_speed = 8
+
+[node name="Car13" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -94.0731, 0.08, -62.592)
+loop = NodePath("../../Loops/flats_c")
+start_share = 0.6867
+cruise_speed = 9
+
+[node name="Car14" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -298.4469, 0.08, -61.512)
+loop = NodePath("../../Loops/flats_c")
+start_share = 0.8533
+cruise_speed = 10
+
+[node name="ring_a" type="Path3D" parent="Loops"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+curve = SubResource("s4")
+
+[node name="Car15" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -65.9851, 0.08, 109.5355)
+loop = NodePath("../../Loops/ring_a")
+start_share = 0.02
+cruise_speed = 8
+
+[node name="Car16" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -82.8621, 0.08, 102.7235)
+loop = NodePath("../../Loops/ring_a")
+start_share = 0.1629
+cruise_speed = 9
+
+[node name="Car17" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -83.401, 0.08, -101.9271)
+loop = NodePath("../../Loops/ring_a")
+start_share = 0.3057
+cruise_speed = 10
+
+[node name="Car18" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -65.9851, 0.08, -109.5355)
+loop = NodePath("../../Loops/ring_a")
+start_share = 0.4486
+cruise_speed = 8
+
+[node name="Car19" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 91.0684, 0.08, -87.9437)
+loop = NodePath("../../Loops/ring_a")
+start_share = 0.5914
+cruise_speed = 9
+
+[node name="Car20" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 126.6, 0.08, 0)
+loop = NodePath("../../Loops/ring_a")
+start_share = 0.7343
+cruise_speed = 10
+
+[node name="Car21" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96.9812, 0.08, 81.3769)
+loop = NodePath("../../Loops/ring_a")
+start_share = 0.8771
+cruise_speed = 8
+
+[node name="ring_b" type="Path3D" parent="Loops"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+curve = SubResource("s5")
+
+[node name="Car22" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.9282, 0.08, 115.9943)
+loop = NodePath("../../Loops/ring_b")
+start_share = 0.02
+cruise_speed = 9
+
+[node name="Car23" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95.9599, 0.08, 92.6674)
+loop = NodePath("../../Loops/ring_b")
+start_share = 0.145
+cruise_speed = 10
+
+[node name="Car24" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 132.1018, 0.08, 18.5657)
+loop = NodePath("../../Loops/ring_b")
+start_share = 0.27
+cruise_speed = 8
+
+[node name="Car25" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 117.7852, 0.08, -62.6275)
+loop = NodePath("../../Loops/ring_b")
+start_share = 0.395
+cruise_speed = 9
+
+[node name="Car26" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.5321, 0.08, -114.2602)
+loop = NodePath("../../Loops/ring_b")
+start_share = 0.52
+cruise_speed = 10
+
+[node name="Car27" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -82.4457, 0.08, -112.0737)
+loop = NodePath("../../Loops/ring_b")
+start_share = 0.645
+cruise_speed = 8
+
+[node name="Car28" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.4329, 0.08, -102.8839)
+loop = NodePath("../../Loops/ring_b")
+start_share = 0.77
+cruise_speed = 9
+
+[node name="Car29" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -87.3902, 0.08, 107.7544)
+loop = NodePath("../../Loops/ring_b")
+start_share = 0.895
+cruise_speed = 10
+
+[node name="snob_a" type="Path3D" parent="Loops"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+curve = SubResource("s6")
+
+[node name="Car30" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 99.0923, 0.08, -86.6993)
+loop = NodePath("../../Loops/snob_a")
+start_share = 0.02
+cruise_speed = 8
+
+[node name="Car31" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 211.8195, 0.08, -126.2698)
+loop = NodePath("../../Loops/snob_a")
+start_share = 0.3533
+cruise_speed = 9
+
+[node name="Car32" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 119.5046, 0.08, -55.9984)
+loop = NodePath("../../Loops/snob_a")
+start_share = 0.6867
+cruise_speed = 10
+
+[node name="snob_b" type="Path3D" parent="Loops"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+curve = SubResource("s7")
+
+[node name="Car33" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 126.2269, 0.08, 9.7126)
+loop = NodePath("../../Loops/snob_b")
+start_share = 0.02
+cruise_speed = 8
+
+[node name="Car34" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122.6553, 0.08, 52.955)
+loop = NodePath("../../Loops/snob_b")
+start_share = 0.27
+cruise_speed = 9
+
+[node name="Car35" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 241.5385, 0.08, 76.6205)
+loop = NodePath("../../Loops/snob_b")
+start_share = 0.52
+cruise_speed = 10
+
+[node name="Car36" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 244.8131, 0.08, -2.9999)
+loop = NodePath("../../Loops/snob_b")
+start_share = 0.77
+cruise_speed = 8
+
+[node name="snob_c" type="Path3D" parent="Loops"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+curve = SubResource("s8")
+
+[node name="Car37" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 180.785, 0.08, -64.3227)
+loop = NodePath("../../Loops/snob_c")
+start_share = 0.02
+cruise_speed = 9
+
+[node name="Car38" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 231.5335, 0.08, -87.5041)
+loop = NodePath("../../Loops/snob_c")
+start_share = 0.1867
+cruise_speed = 10
+
+[node name="Car39" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 244.8269, 0.08, 29.5189)
+loop = NodePath("../../Loops/snob_c")
+start_share = 0.3533
+cruise_speed = 8
+
+[node name="Car40" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 184.9257, 0.08, 164.996)
+loop = NodePath("../../Loops/snob_c")
+start_share = 0.52
+cruise_speed = 9
+
+[node name="Car41" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 141.5195, 0.08, 129.6685)
+loop = NodePath("../../Loops/snob_c")
+start_share = 0.6867
+cruise_speed = 10
+
+[node name="Car42" parent="Cars" node_paths=PackedStringArray("loop") instance=ExtResource("r9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 186.7004, 0.08, 50.463)
+loop = NodePath("../../Loops/snob_c")
+start_share = 0.8533
+cruise_speed = 8

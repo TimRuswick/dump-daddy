@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/entities/smash/smashable.gd" id="r1"]
+[ext_resource type="Resource" path="res://assets/data/smash/fence.tres" id="r2"]
+[ext_resource type="PackedScene" path="res://assets/models/props/fence_chainlink.glb" id="r3"]
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(4.02, 1.6, 0.25)
+
+[node name="FenceChainlink" type="RigidBody3D"]
+collision_layer = 4
+collision_mask = 0
+mass = 20.0
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, 0.8, 0)
+freeze_mode = 1
+script = ExtResource("r1")
+def = ExtResource("r2")
+
+[node name="Model" parent="." instance=ExtResource("r3")]
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("s1")

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TrashDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/trash_def.gd" id="x0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/trash_toxic.png" id="x1"]
+[ext_resource type="PackedScene" path="res://assets/models/trash/toxic_barrel.glb" id="x2"]
+
+[resource]
+script = ExtResource("x0")
+name_key = "TRASH_TOXIC"
+rule_key = "RULE_TOXIC"
+icon = ExtResource("x1")
+color = Color(1, 0.3529, 0.302, 1)
+models = Array[PackedScene]([ExtResource("x2")])
+twist = 4
+fuse_seconds = 42

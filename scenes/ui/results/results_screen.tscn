@@ -1,0 +1,136 @@
+[gd_scene format=3]
+
+[ext_resource type="Resource" path="res://assets/data/ranks/0_litterbug.tres" id="r1"]
+[ext_resource type="Resource" path="res://assets/data/ranks/1_bin_boy.tres" id="r2"]
+[ext_resource type="Resource" path="res://assets/data/ranks/2_trash_man.tres" id="r3"]
+[ext_resource type="Resource" path="res://assets/data/ranks/3_garbage_king.tres" id="r4"]
+[ext_resource type="Resource" path="res://assets/data/ranks/4_dump_daddy.tres" id="r5"]
+[ext_resource type="Script" path="res://scenes/ui/results/results_screen.gd" id="r6"]
+[ext_resource type="Script" path="res://scripts/defs/rank_def.gd" id="r7"]
+[ext_resource type="Script" path="res://scripts/components/juice/pop_in.gd" id="r8"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/stat_row.tscn" id="r9"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/menu_button.tscn" id="r10"]
+
+[node name="Results" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("r6")
+ranks = Array[ExtResource("r7")]([ExtResource("r1"), ExtResource("r2"), ExtResource("r3"), ExtResource("r4"), ExtResource("r5")])
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.08, 0.09, 0.09, 0.55)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Box" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Head" type="Label" parent="Center/Box"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_type_variation = &"SubLabel"
+text = "UI_SHIFT_OVER"
+
+[node name="Rank" type="Label" parent="Center/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 170
+theme_type_variation = &"TitleLabel"
+text = "RANK_DUMP_DADDY"
+
+[node name="RankPop" type="Node" parent="Center/Box/Rank"]
+script = ExtResource("r8")
+start_scale = 0.2
+duration = 0.35
+
+[node name="Line" type="Label" parent="Center/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+theme_type_variation = &"SubLabel"
+text = "RANK_DUMP_DADDY_LINE"
+
+[node name="Panel" type="PanelContainer" parent="Center/Box"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Stats" type="VBoxContainer" parent="Center/Box/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Money" parent="Center/Box/Panel/Stats" instance=ExtResource("r9")]
+unique_name_in_owner = true
+layout_mode = 2
+label_key = "STAT_MONEY"
+prefix = "$"
+
+[node name="Deliveries" parent="Center/Box/Panel/Stats" instance=ExtResource("r9")]
+unique_name_in_owner = true
+layout_mode = 2
+label_key = "STAT_DELIVERIES"
+prefix = ""
+
+[node name="Pieces" parent="Center/Box/Panel/Stats" instance=ExtResource("r9")]
+unique_name_in_owner = true
+layout_mode = 2
+label_key = "STAT_PIECES"
+prefix = ""
+
+[node name="Tips" parent="Center/Box/Panel/Stats" instance=ExtResource("r9")]
+unique_name_in_owner = true
+layout_mode = 2
+label_key = "STAT_TIPS"
+prefix = "$"
+
+[node name="Smashes" parent="Center/Box/Panel/Stats" instance=ExtResource("r9")]
+unique_name_in_owner = true
+layout_mode = 2
+label_key = "STAT_SMASHES"
+prefix = ""
+
+[node name="Chain" parent="Center/Box/Panel/Stats" instance=ExtResource("r9")]
+unique_name_in_owner = true
+layout_mode = 2
+label_key = "STAT_CHAIN"
+prefix = ""
+
+[node name="Next" type="Label" parent="Center/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+theme_type_variation = &"SmallLabel"
+text = "UI_TOP_RANK"
+
+[node name="Buttons" type="HBoxContainer" parent="Center/Box"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 24
+
+[node name="Again" parent="Center/Box/Buttons" instance=ExtResource("r10")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "UI_AGAIN"
+
+[node name="ToTitle" parent="Center/Box/Buttons" instance=ExtResource("r10")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "UI_TO_TITLE"

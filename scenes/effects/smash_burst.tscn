@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/effects/smash_burst.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="mat"]
+vertex_color_use_as_albedo = true
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="bit"]
+material = SubResource("mat")
+size = Vector3(0.42, 0.3, 0.12)
+
+[sub_resource type="Curve" id="shrink"]
+_data = [Vector2(0, 1), 0.0, -0.2, 0, 0, Vector2(1, 0), -2.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="SmashBurst" type="CPUParticles3D"]
+physics_interpolation_mode = 2
+emitting = false
+amount = 12
+lifetime = 0.9
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("bit")
+emission_shape = 1
+emission_sphere_radius = 0.6
+direction = Vector3(0, 1, 0)
+spread = 42.0
+gravity = Vector3(0, -22, 0)
+initial_velocity_min = 5.0
+initial_velocity_max = 14.0
+angle_max = 360.0
+angular_velocity_min = -500.0
+angular_velocity_max = 500.0
+scale_amount_min = 0.6
+scale_amount_max = 1.7
+scale_amount_curve = SubResource("shrink")
+script = ExtResource("1")

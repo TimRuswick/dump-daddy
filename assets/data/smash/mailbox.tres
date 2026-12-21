@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SmashDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/smash_def.gd" id="x0"]
+
+[resource]
+script = ExtResource("x0")
+name_key = "SMASH_MAILBOX"
+color = Color(0.5451, 0.5725, 0.5882, 1)
+sound = &"smash_metal"
+tip = 10
+fine = 25
+speed_loss = 0.008
+shake = 0.14
+hit_pause = 0.0
+bits = 10
+throw_forward = 1.15
+throw_up = 5.0
+throw_up_per_speed = 0.2
+spin = 13.0
+is_heavy = false

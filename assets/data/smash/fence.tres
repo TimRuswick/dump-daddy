@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SmashDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/smash_def.gd" id="x0"]
+
+[resource]
+script = ExtResource("x0")
+name_key = "SMASH_FENCE"
+color = Color(0.6039, 0.6118, 0.5961, 1)
+sound = &"smash_wood"
+tip = 5
+fine = 20
+speed_loss = 0.008
+shake = 0.12
+hit_pause = 0.0
+bits = 12
+throw_forward = 1.05
+throw_up = 3.0
+throw_up_per_speed = 0.14
+spin = 8.0
+is_heavy = false

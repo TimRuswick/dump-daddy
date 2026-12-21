@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/houses/flats_trailer_b.glb" id="r1"]
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(11, 6, 4.4)
+
+[node name="FlatsTrailerB" type="StaticBody3D"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Model" parent="." instance=ExtResource("r1")]
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+shape = SubResource("s1")

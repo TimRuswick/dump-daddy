@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TrashDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/trash_def.gd" id="x0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/trash_bags.png" id="x1"]
+[ext_resource type="PackedScene" path="res://assets/models/trash/bag_single.glb" id="x2"]
+[ext_resource type="PackedScene" path="res://assets/models/trash/bag_pile.glb" id="x3"]
+
+[resource]
+script = ExtResource("x0")
+name_key = "TRASH_BAGS"
+rule_key = "RULE_BAGS"
+icon = ExtResource("x1")
+color = Color(0.6549, 0.8196, 0.0902, 1)
+models = Array[PackedScene]([ExtResource("x2"), ExtResource("x3")])
+twist = 0

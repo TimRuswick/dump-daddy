@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/dump/ramp.glb" id="r1"]
+
+[sub_resource type="ConvexPolygonShape3D" id="s1"]
+points = PackedVector3Array(-2.7, 0, 4, -2.7, 0, -3.1, -2.7, 1.9, -3.1, 2.7, 0, 4, 2.7, 0, -3.1, 2.7, 1.9, -3.1)
+
+[node name="Ramp" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Model" parent="." instance=ExtResource("r1")]
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+shape = SubResource("s1")

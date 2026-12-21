@@ -1,0 +1,223 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/hud/hud.gd" id="r1"]
+[ext_resource type="Script" path="res://scripts/components/juice/flash.gd" id="r2"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/icon_counter.tscn" id="r3"]
+[ext_resource type="Script" path="res://scripts/components/juice/punch.gd" id="r4"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/meter_bar.tscn" id="r5"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/time_feed.tscn" id="r6"]
+[ext_resource type="Script" path="res://scripts/components/juice/pop_in.gd" id="r7"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/job_card.tscn" id="r8"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/tip_feed.tscn" id="r9"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/banner.tscn" id="r10"]
+
+[node name="Hud" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("r1")
+
+[node name="FlashRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0)
+
+[node name="Flash" type="Node" parent="FlashRect"]
+unique_name_in_owner = true
+script = ExtResource("r2")
+color = Color(0.95, 1, 0.8, 0.5)
+duration = 0.25
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="Left" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Money" parent="Margin/Left" instance=ExtResource("r3")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="ChainBox" type="PanelContainer" parent="Margin/Left"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_type_variation = &"Chip"
+
+[node name="Col" type="VBoxContainer" parent="Margin/Left/ChainBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ChainText" type="Label" parent="Margin/Left/ChainBox/Col"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+theme_type_variation = &"SubLabel"
+text = "$120  x1.4"
+
+[node name="ChainPunch" type="Node" parent="Margin/Left/ChainBox/Col/ChainText"]
+unique_name_in_owner = true
+script = ExtResource("r4")
+amount = 0.3
+
+[node name="ChainBar" parent="Margin/Left/ChainBox/Col" instance=ExtResource("r5")]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(210, 12)
+fill_color = Color(0.89, 0.7, 0.255, 1)
+
+[node name="Clocks" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = -6
+
+[node name="Chip" type="PanelContainer" parent="Margin/Clocks"]
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(230, 0)
+mouse_filter = 2
+theme_type_variation = &"Chip"
+
+[node name="Clock" type="Label" parent="Margin/Clocks/Chip"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+theme_type_variation = &"HeadLabel"
+text = "70"
+
+[node name="ClockPunch" type="Node" parent="Margin/Clocks/Chip/Clock"]
+unique_name_in_owner = true
+script = ExtResource("r4")
+amount = 0.16
+
+[node name="TimeAdded" parent="Margin/Clocks" instance=ExtResource("r6")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="JobPanel" type="PanelContainer" parent="Margin"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+mouse_filter = 2
+theme_type_variation = &"Chip"
+
+[node name="PopIn" type="Node" parent="Margin/JobPanel"]
+script = ExtResource("r7")
+start_scale = 0.7
+
+[node name="Row" type="HBoxContainer" parent="Margin/JobPanel"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="JobIcon" type="TextureRect" parent="Margin/JobPanel/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Col" type="VBoxContainer" parent="Margin/JobPanel/Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(330, 0)
+theme_override_constants/separation = 4
+
+[node name="JobName" type="Label" parent="Margin/JobPanel/Row/Col"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SmallLabel"
+text = "TRASH_BAGS"
+
+[node name="Nums" type="HBoxContainer" parent="Margin/JobPanel/Row/Col"]
+layout_mode = 2
+
+[node name="Count" type="Label" parent="Margin/JobPanel/Row/Col/Nums"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 54
+theme_type_variation = &"SubLabel"
+text = "3 / 8"
+
+[node name="CountPunch" type="Node" parent="Margin/JobPanel/Row/Col/Nums/Count"]
+unique_name_in_owner = true
+script = ExtResource("r4")
+amount = 0.3
+
+[node name="PayNow" type="Label" parent="Margin/JobPanel/Row/Col/Nums"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SubLabel"
+text = "$160"
+
+[node name="Fresh" parent="Margin/JobPanel/Row/Col" instance=ExtResource("r5")]
+unique_name_in_owner = true
+layout_mode = 2
+label_key = "RATING_FRESH"
+
+[node name="Fuse" parent="Margin/JobPanel/Row/Col" instance=ExtResource("r5")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+label_key = "UI_FUSE"
+fill_color = Color(0.85, 0.25, 0.2, 1)
+
+[node name="Boost" parent="Margin" instance=ExtResource("r5")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+custom_minimum_size = Vector2(420, 48)
+label_key = "UI_BOOST"
+punch_on_gain = true
+
+[node name="Preview" parent="Margin" instance=ExtResource("r8")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+
+[node name="Feed" parent="Margin" instance=ExtResource("r9")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+custom_minimum_size = Vector2(460, 0)
+
+[node name="BannerSpot" type="MarginContainer" parent="Margin"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_top = 210
+
+[node name="Banner" parent="Margin/BannerSpot" instance=ExtResource("r10")]
+unique_name_in_owner = true
+layout_mode = 2

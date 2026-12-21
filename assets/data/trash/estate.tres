@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TrashDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/trash_def.gd" id="x0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/trash_estate.png" id="x1"]
+[ext_resource type="PackedScene" path="res://assets/models/trash/estate_tv.glb" id="x2"]
+[ext_resource type="PackedScene" path="res://assets/models/trash/estate_painting.glb" id="x3"]
+[ext_resource type="PackedScene" path="res://assets/models/trash/estate_vase.glb" id="x4"]
+
+[resource]
+script = ExtResource("x0")
+name_key = "TRASH_ESTATE"
+rule_key = "RULE_ESTATE"
+icon = ExtResource("x1")
+color = Color(0.9529, 0.8235, 0.4, 1)
+models = Array[PackedScene]([ExtResource("x2"), ExtResource("x3"), ExtResource("x4")])
+twist = 3
+crash_loss = 0.12

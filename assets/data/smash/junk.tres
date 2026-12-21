@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SmashDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/smash_def.gd" id="x0"]
+
+[resource]
+script = ExtResource("x0")
+name_key = "SMASH_JUNK"
+color = Color(0.7882, 0.4157, 0.6039, 1)
+sound = &"smash_soft"
+tip = 5
+fine = 15
+speed_loss = 0.004
+shake = 0.1
+hit_pause = 0.0
+bits = 10
+throw_forward = 1.2
+throw_up = 5.0
+throw_up_per_speed = 0.22
+spin = 12.0
+is_heavy = false
