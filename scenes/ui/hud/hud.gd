@@ -148,7 +148,7 @@ func _on_grabbed(_total: int, worth: int, step: int) -> void:
 	_show_count()
 	_count_punch.play()
 	if step > 0:
-		_feed.add_line("%s  $%d" % [tr("TIP_CHAIN") % (step + 1), worth], jobs.job.trash.color)
+		_feed.add_line("%s  $%d" % [tr("TIP_STREAK") % (step + 1), worth], jobs.job.trash.color)
 
 
 func _on_quota_met() -> void:

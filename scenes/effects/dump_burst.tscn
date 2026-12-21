@@ -6,7 +6,7 @@ roughness = 0.8
 
 [sub_resource type="BoxMesh" id="bit"]
 material = SubResource("mat")
-size = Vector3(0.8, 0.6, 0.5)
+size = Vector3(0.5, 0.38, 0.3)
 
 [sub_resource type="Gradient" id="colors"]
 interpolation_mode = 1
@@ -20,7 +20,7 @@ point_count = 2
 [node name="DumpBurst" type="CPUParticles3D"]
 physics_interpolation_mode = 2
 emitting = false
-amount = 90
+amount = 120
 lifetime = 1.5
 one_shot = true
 explosiveness = 0.72
@@ -30,12 +30,12 @@ emission_box_extents = Vector3(1.6, 0.6, 0.6)
 direction = Vector3(0, 0.75, 1)
 spread = 32.0
 gravity = Vector3(0, -20, 0)
-initial_velocity_min = 7.0
-initial_velocity_max = 16.0
+initial_velocity_min = 5.0
+initial_velocity_max = 11.0
 angle_max = 360.0
 angular_velocity_min = -400.0
 angular_velocity_max = 400.0
 scale_amount_min = 0.7
-scale_amount_max = 1.9
+scale_amount_max = 1.7
 scale_amount_curve = SubResource("shrink")
 color_initial_ramp = SubResource("colors")

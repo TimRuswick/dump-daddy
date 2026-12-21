@@ -26,8 +26,8 @@ signal tipped
 @export_range(0.0, 2.0, 0.05, "suffix:s") var tip_hold_seconds: float = 0.55
 @export_range(0.05, 2.0, 0.05, "suffix:s") var tip_down_seconds: float = 0.35
 ## Height of the load in the bed when empty and full, and how quickly it rises.
-@export var pile_low: float = -1.0
-@export var pile_high: float = 0.75
+@export var pile_low: float = 0.1
+@export var pile_high: float = 0.95
 @export_range(1.0, 40.0, 0.5) var pile_follow: float = 12.0
 
 ## How full the bed looks, 0 to 1.

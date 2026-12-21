@@ -8,8 +8,8 @@ extends Node3D
 @export_range(-10.0, 20.0, 0.1, "suffix:m") var forward: float = 1.5
 ## How quickly it swings around to a new direction, per second.
 @export_range(1.0, 60.0, 0.5) var follow: float = 14.0
-## How far its tip dips towards the ground.
-@export_range(0.0, 60.0, 1.0, "suffix:°") var tilt: float = 12.0
+## How far its flat side leans towards the camera. 0 lies flat, 90 faces the camera.
+@export_range(0.0, 90.0, 1.0, "suffix:°") var tilt: float = 52.0
 
 ## Material of the arrow model. Each target gives it its color.
 @export var material: StandardMaterial3D
@@ -49,4 +49,6 @@ func _process(delta: float) -> void:
 	global_position = at.origin + Vector3.UP * height - at.basis.z * forward
 	var to: Vector3 = _goal - at.origin
 	_yaw = lerp_angle(_yaw, atan2(-to.x, -to.z), 1.0 - exp(-follow * delta / Engine.time_scale))
-	basis = Basis(Vector3.UP, _yaw) * Basis(Vector3.RIGHT, -deg_to_rad(tilt))
+	var right: Vector3 = get_viewport().get_camera_3d().global_basis.x
+	right.y = 0.0
+	basis = Basis(right.normalized(), deg_to_rad(tilt)) * Basis(Vector3.UP, _yaw)

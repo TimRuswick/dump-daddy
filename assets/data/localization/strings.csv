@@ -66,6 +66,7 @@ TIP_JUMP,Big air
 TIP_FINE,Fine: %s
 TIP_BROKEN,Broken goods
 TIP_CHAIN,Chain x%s
+TIP_STREAK,In a row x%s
 SMASH_MAILBOX,Mailbox
 SMASH_BIN,Bin
 SMASH_FENCE,Fence

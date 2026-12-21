@@ -97,7 +97,7 @@ func _on_grabbed(count: int, _worth: int, _step: int) -> void:
 func _on_piece_landed() -> void:
 	if jobs.job == null:
 		return
-	_visual.load_share = clampf(float(jobs.pieces) / (jobs.job.quota + jobs.job.extras), 0.25, 1.0)
+	_visual.load_share = minf(float(jobs.pieces) / jobs.job.quota, 1.3)
 	_visual.bump_load()
 	Sfx.play(&"grab_land")
 

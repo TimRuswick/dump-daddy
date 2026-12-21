@@ -91,12 +91,17 @@ layout_mode = 2
 custom_minimum_size = Vector2(210, 12)
 fill_color = Color(0.89, 0.7, 0.255, 1)
 
-[node name="Clocks" type="VBoxContainer" parent="Margin"]
+[node name="Clocks" type="HBoxContainer" parent="Margin"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 mouse_filter = 2
-theme_override_constants/separation = -6
+theme_override_constants/separation = 14
+
+[node name="Balance" type="Control" parent="Margin/Clocks"]
+custom_minimum_size = Vector2(190, 0)
+layout_mode = 2
+mouse_filter = 2
 
 [node name="Chip" type="PanelContainer" parent="Margin/Clocks"]
 layout_mode = 2
@@ -120,6 +125,7 @@ amount = 0.16
 [node name="TimeAdded" parent="Margin/Clocks" instance=ExtResource("r6")]
 unique_name_in_owner = true
 layout_mode = 2
+custom_minimum_size = Vector2(190, 0)
 
 [node name="JobPanel" type="PanelContainer" parent="Margin"]
 unique_name_in_owner = true
@@ -216,7 +222,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 mouse_filter = 2
-theme_override_constants/margin_top = 210
+theme_override_constants/margin_top = 128
 
 [node name="Banner" parent="Margin/BannerSpot" instance=ExtResource("r10")]
 unique_name_in_owner = true

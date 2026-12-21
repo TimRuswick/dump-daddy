@@ -101,11 +101,8 @@ func _on_over() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"pause"):
-		if screen == Screen.PLAYING:
-			pause()
-		elif screen == Screen.PAUSED:
-			resume()
+	if event.is_action_pressed(&"pause") and screen == Screen.PLAYING:
+		pause()
 	elif event.is_action_pressed(&"reset_truck") and screen == Screen.PLAYING:
 		_rescue()
 

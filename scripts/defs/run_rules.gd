@@ -25,9 +25,9 @@ extends Resource
 ## Seconds without a new stunt before the chain pays out.
 @export_range(0.5, 10.0, 0.1, "suffix:s") var chain_seconds: float = 2.6
 ## Each step adds this much to the multiplier.
-@export_range(0.0, 1.0, 0.01) var chain_step: float = 0.05
+@export_range(0.0, 1.0, 0.01) var chain_step: float = 0.04
 ## Highest multiplier.
-@export_range(1.0, 20.0, 0.5) var chain_most: float = 3.0
+@export_range(1.0, 20.0, 0.5) var chain_most: float = 2.0
 
 @export_group("Boost")
 ## Boost for each grab and for taking a job, 0 to 1.

@@ -35,7 +35,7 @@ environment = ExtResource("r2")
 [node name="Sun" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.788, 0.4575, -0.412, 0, 0.6691, 0.7431, 0.6157, -0.5856, 0.5273, 0, 60, 0)
 light_color = Color(1, 0.95, 0.86, 1)
-light_energy = 0.8
+light_energy = 0.72
 shadow_enabled = true
 shadow_opacity = 0.9
 directional_shadow_mode = 1
