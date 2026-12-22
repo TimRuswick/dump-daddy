@@ -20,6 +20,9 @@ godot --path .                        # play
 godot --path . -e                     # open the editor
 ```
 
+The first import prints a few errors about fonts that aren't imported yet. They're harmless and don't
+come back.
+
 | Control | Keyboard | Gamepad |
 |---|---|---|
 | Drive | WASD or arrows | Left stick, RT and LT |
