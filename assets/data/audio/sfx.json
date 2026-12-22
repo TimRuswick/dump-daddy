@@ -2,7 +2,7 @@
 	{"id": "boost_start", "path": "res://assets/audio/sfx/boost_start.wav", "volume_db": -5, "pitch_random": 0.05, "desc": "STAND-IN. Boost kicks in: a big gassy whoomp."},
 	{"id": "boost_empty", "path": "res://assets/audio/sfx/boost_empty.wav", "volume_db": -9, "pitch_random": 0.06, "desc": "STAND-IN. Boost pressed with an empty tank."},
 	{"id": "grab", "path": "res://assets/audio/sfx/grab.wav", "volume_db": -5, "pitch_random": 0.02, "desc": "STAND-IN. Trash leaves the curb. Pitch rises with every grab in a job."},
-	{"id": "grab_land", "path": "res://assets/audio/sfx/grab_land.wav", "volume_db": -8, "pitch_random": 0.08, "desc": "STAND-IN. Trash lands in the bed."},
+	{"id": "grab_land", "path": "res://assets/audio/sfx/grab_land.wav", "volume_db": -8, "pitch_random": 0.08, "desc": "STAND-IN. Trash lands in the hopper."},
 	{"id": "smash_wood", "path": "res://assets/audio/sfx/smash_wood.wav", "volume_db": -8, "pitch_random": 0.12, "desc": "STAND-IN. Fences, mailboxes and signs break."},
 	{"id": "smash_metal", "path": "res://assets/audio/sfx/smash_metal.wav", "volume_db": -11, "pitch_random": 0.14, "desc": "STAND-IN. Bins, poles and hydrants get hit."},
 	{"id": "smash_soft", "path": "res://assets/audio/sfx/smash_soft.wav", "volume_db": -11, "pitch_random": 0.12, "desc": "STAND-IN. Hedges, bushes and plastic yard junk."},

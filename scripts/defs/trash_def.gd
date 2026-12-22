@@ -1,3 +1,4 @@
+@tool
 class_name TrashDef
 extends Resource
 ## A kind of trash: how it looks, and the twist it adds to a job.

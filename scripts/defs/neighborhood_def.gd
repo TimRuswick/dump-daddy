@@ -1,3 +1,4 @@
+@tool
 class_name NeighborhoodDef
 extends Resource
 ## A part of town and its attitude to being driven through.

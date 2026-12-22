@@ -7,7 +7,7 @@ extends MultiMeshInstance3D
 ## How many marks stay on the road.
 @export_range(10, 1000, 10) var amount: int = 240
 ## How far each rear wheel is from the middle of the truck, and how far behind it.
-@export var wheel_offset: Vector2 = Vector2(1.68, 2.55)
+@export var wheel_offset: Vector2 = Vector2(1.62, 2.1)
 ## Height of the marks above the ground.
 @export_range(0.0, 0.2, 0.005, "suffix:m") var lift: float = 0.06
 

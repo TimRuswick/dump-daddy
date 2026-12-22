@@ -1,6 +1,6 @@
 class_name TruckVisual
 extends Node3D
-## Lean, wheels, tipping bed and load of the truck above it. Looks only.
+## Lean, wheels, tipping body, tailgate and load of the truck above it. Looks only.
 
 ## The bed finished tipping and started back down.
 signal tipped
@@ -21,16 +21,18 @@ signal tipped
 
 @export_group("Bed")
 ## Tipping angle, and seconds up, held and down. The truck can drive the whole time.
-@export_range(0.0, 90.0, 1.0, "suffix:°") var tip_angle: float = 52.0
+@export_range(0.0, 90.0, 1.0, "suffix:°") var tip_angle: float = 45.0
+## How far the tailgate swings open while the body is up.
+@export_range(0.0, 140.0, 1.0, "suffix:°") var gate_angle: float = 105.0
 @export_range(0.05, 2.0, 0.05, "suffix:s") var tip_up_seconds: float = 0.28
 @export_range(0.0, 2.0, 0.05, "suffix:s") var tip_hold_seconds: float = 0.55
 @export_range(0.05, 2.0, 0.05, "suffix:s") var tip_down_seconds: float = 0.35
-## Height of the load in the bed when empty and full, and how quickly it rises.
-@export var pile_low: float = 0.1
-@export var pile_high: float = 0.95
+## Height of the load in the hopper when empty and full, and how quickly it rises.
+@export var pile_low: float = -0.95
+@export var pile_high: float = -0.2
 @export_range(1.0, 40.0, 0.5) var pile_follow: float = 12.0
 
-## How full the bed looks, 0 to 1.
+## How full the hopper looks, 0 to 1.
 var load_share: float = 0.0
 
 var _spin: float = 0.0
@@ -43,6 +45,7 @@ var _rear: Array[Node3D] = []
 
 @onready var _truck: Truck = get_parent() as Truck
 @onready var _bed: Node3D = %Model.find_child("Bed", true, false) as Node3D
+@onready var _gate: Node3D = %Model.find_child("Tailgate", true, false) as Node3D
 @onready var _pile: Node3D = %LoadPile
 @onready var catch_point: Marker3D = %CatchPoint
 @onready var _bed_punch: Punch = %BodyPunch
@@ -57,12 +60,12 @@ func _ready() -> void:
 	_truck.landed.connect(func(_air: float, impact: float) -> void: _squash.play(clampf(impact / 14.0, 0.2, 1.4)))
 
 
-## A piece of trash landed in the bed.
+## A piece of trash landed in the hopper.
 func bump_load() -> void:
 	_bed_punch.play()
 
 
-## Tips the bed and empties it.
+## Opens the tailgate, tips the body and closes both again.
 func tip() -> void:
 	if _tween != null and _tween.is_valid():
 		_tween.kill()
@@ -70,9 +73,13 @@ func tip() -> void:
 	_tween.set_ignore_time_scale(true)
 	_tween.tween_property(_bed, ^"rotation:x", deg_to_rad(tip_angle), tip_up_seconds) \
 			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_tween.parallel().tween_property(_gate, ^"rotation:x", -deg_to_rad(gate_angle), tip_up_seconds) \
+			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_tween.tween_interval(tip_hold_seconds)
 	_tween.tween_callback(tipped.emit)
 	_tween.tween_property(_bed, ^"rotation:x", 0.0, tip_down_seconds) \
+			.set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+	_tween.parallel().tween_property(_gate, ^"rotation:x", 0.0, tip_down_seconds) \
 			.set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 
 
@@ -81,6 +88,7 @@ func reset() -> void:
 	if _tween != null and _tween.is_valid():
 		_tween.kill()
 	_bed.rotation.x = 0.0
+	_gate.rotation.x = 0.0
 	load_share = 0.0
 	_pile_now = 0.0
 	rotation = Vector3.ZERO

@@ -32,6 +32,8 @@ func _run() -> void:
 	var stop: float = await _seconds_until(func() -> bool: return truck.forward_speed < 0.5, 3.0, "brakes to a stop")
 	truck.brake = 0.0
 
+	await _wheels_and_gate()
+
 	# Drift: turns tighter than normal driving and slides sideways.
 	var plain: float = await _turned(false)
 	var drifted: float = await _turned(true)
@@ -101,6 +103,34 @@ func _turned(drift: bool) -> float:
 	truck.want_drift = drift
 	await frames(72)
 	return rad_to_deg(absf(angle_difference(before, truck.global_rotation.y)))
+
+
+## All four wheels roll, only the front pair steers, and the tailgate opens while the body is up.
+func _wheels_and_gate() -> void:
+	var visual: TruckVisual = truck.get_node(^"%Visual") as TruckVisual
+	var part: Callable = func(tag: String) -> Node3D: return visual.find_child(tag, true, false) as Node3D
+	await _put(Vector3(-95, 0.1, 0), 90.0)
+	truck.throttle = 1.0
+	await frames(30)
+	var spokes: Dictionary[String, Vector3] = {}
+	for tag: String in ["WheelFL", "WheelFR", "WheelRL", "WheelRR"]:
+		spokes[tag] = (part.call(tag) as Node3D).basis.y
+	truck.steer = 1.0
+	await frames(3)
+	for tag: String in spokes:
+		var wheel: Node3D = part.call(tag) as Node3D
+		check(wheel.basis.y.angle_to(spokes[tag]) > 0.2, tag + " rolls")
+		var turned: float = wheel.basis.x.angle_to(Vector3.RIGHT)
+		check(turned > 0.05 if tag.contains("F") else turned < 0.01, "%s steering angle %.2f" % [tag, turned])
+	truck.steer = 0.0
+	truck.throttle = 0.0
+	visual.tip()
+	await frames(30)
+	var bed: Node3D = part.call("Bed") as Node3D
+	var gate: Node3D = part.call("Tailgate") as Node3D
+	check(bed.rotation_degrees.x > 35.0 and gate.rotation_degrees.x < -80.0, "body up, tailgate open")
+	await frames(70)
+	check(absf(bed.rotation.x) < 0.01 and absf(gate.rotation.x) < 0.01, "both closed again")
 
 
 func _same_drive() -> Vector3:

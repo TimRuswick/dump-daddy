@@ -38,6 +38,8 @@ light_color = Color(1, 0.95, 0.86, 1)
 light_energy = 0.72
 shadow_enabled = true
 shadow_opacity = 0.9
+shadow_bias = 0.18
+shadow_normal_bias = 3.0
 directional_shadow_mode = 1
 directional_shadow_split_1 = 0.3
 directional_shadow_max_distance = 150.0
@@ -188,7 +190,7 @@ unique_name_in_owner = true
 
 [node name="DumpBurst" parent="Truck" instance=ExtResource("r21")]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 4.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 5)
 
 [node name="UI" type="CanvasLayer" parent="."]
 

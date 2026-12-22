@@ -1,3 +1,4 @@
+@tool
 class_name JobDef
 extends Resource
 ## A job offered at the dump: which trash, where, and what it pays.

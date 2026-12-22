@@ -125,7 +125,7 @@ func _on_second(left: int) -> void:
 
 
 func _on_time_added(seconds: float) -> void:
-	_time_added.add_line("+%s s" % String.num(seconds, 1).trim_suffix(".0"), good)
+	_time_added.add_line(tr("UI_TIME_ADDED") % roundi(seconds), good)
 	_clock_punch.play(1.0 if seconds < 5.0 else 2.0)
 
 

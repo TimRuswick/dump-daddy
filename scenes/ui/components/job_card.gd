@@ -22,7 +22,9 @@ func _refresh() -> void:
 	(%Name as Label).text = job.trash.name_key
 	(%Name as Label).modulate = job.trash.color
 	(%Pay as Label).text = "$" + CountUpLabel.format_number(job.base_pay())
-	(%Stops as Label).text = tr("UI_STOPS_EXTRA") % [job.quota, job.extras]
+	# The editor preview has no translations, so there is nothing to put the numbers in.
+	var stops: String = tr("UI_STOPS_EXTRA")
+	(%Stops as Label).text = stops % [job.quota, job.extras] if stops.contains("%") else stops
 	(%Rule as Label).text = job.trash.rule_key
 	(%Hood as Label).text = job.neighborhood.name_key
 	(%HoodRule as Label).text = job.neighborhood.smash_rule_key
