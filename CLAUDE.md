@@ -1,8 +1,11 @@
 # Dump Daddy
 
-Godot 4.8 (GL Compatibility) project. This repo is `dump-daddy/` inside the workspace
-folder `../` — read `../CLAUDE.md` first: it says where tools, screenshots, source files, docs
-and deleted files go (never in this repo), plus the Godot and git rules for this machine.
+Godot 4.8 (GL Compatibility) project. Open source: only add art, sounds, fonts and code whose license
+allows it, and never anything private. `README.md` and `CONTRIBUTING.md` are for the public.
+
+The author's copy of this repo sits in a workspace folder. If `../CLAUDE.md` exists, read it first: it
+says where tools, screenshots, source files and docs go (never in this repo). Every `../` path below
+exists only there.
 
 - Design: `../DOCS/GAME-DESIGN.md`. Tasks: `../TO-DO.md`.
 - Folders: `assets/` (sprites/<category>/, audio/sfx|music, data, fonts, shaders, themes),
